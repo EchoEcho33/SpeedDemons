@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using TMPro;
 using Unity.VisualScripting;
@@ -25,14 +26,18 @@ public class RaceUI : MonoBehaviour
 
     [SerializeField]
     private TMP_Text _playerLaps;
+    [Header("Ability Gauge")]
+
+    [SerializeField, Range(0, 360)]
+    private int _minRotation;
+
+    [SerializeField, Range(0,360)]
+    private int _maxRotation;
 
     [SerializeField]
-    private Image _progressBar;
+    private Image _dial;
 
-    //filler for example
-    [SerializeField]
-    private Image _backgroundImage;
-
+    [Header("Countdown")]
     [SerializeField] private TextMeshProUGUI countdownText; 
     
     private int currCountdownValue;
@@ -50,6 +55,8 @@ public class RaceUI : MonoBehaviour
         
         
         viewport.gameObject.SetActive(false);
+
+        _dial.transform.rotation = Quaternion.Euler(0.0f, 0.0f, _minRotation);
         
         // need to delay ui init so that we can get camera rect from the PlayerInputManager's splitscreen
         // this can also be delayed by a certain amount of time if needed. right now it enables after the countdown is complete
@@ -138,23 +145,16 @@ public class RaceUI : MonoBehaviour
 
     public void UpdateBar(int abilityBar, int abilityMaxValue)
     {
-        if (_progressBar != null)
+        float percentage = Math.Min(abilityBar / (float)abilityMaxValue, 1.0f);
+        print("Diff: "+ (percentage * (_minRotation - _maxRotation)));
+        print("Result: " + (_maxRotation - (percentage * (_minRotation - _maxRotation))));
+
+        if (_dial != null)
         {
-            _progressBar.fillAmount = abilityBar / (float)abilityMaxValue;
+            _dial.transform.rotation = Quaternion.Euler(0.0f, 0.0f, _minRotation - (percentage * (_minRotation - _maxRotation)));
         } else
         {
-            Debug.LogError("Progress Bar not set in UIManager.");
-        }
-
-        //glow green if max
-
-        if (_backgroundImage != null)
-        {
-            if (abilityBar >= abilityMaxValue) { _backgroundImage.color = new Color(0, 255, 0); }
-            else { _backgroundImage.color = new Color(255, 255, 255); }
-        } else
-        {
-            Debug.LogError("Background Image not set in UIManager.");
+            Debug.LogError("Dial not set in UIManager.");
         }
     }
 
