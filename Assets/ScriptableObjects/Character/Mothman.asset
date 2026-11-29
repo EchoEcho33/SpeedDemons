@@ -20,20 +20,20 @@ MonoBehaviour:
   characterObject: {fileID: 0}
   VoiceLines:
     passing:
-      text: 
+      text: Know your place.
       audioFile: {fileID: 0}
     gettingPassed:
-      text: 
+      text: Curses.
       audioFile: {fileID: 0}
     hitting:
-      text: 
+      text: Lights out.
       audioFile: {fileID: 0}
     gettingHit:
-      text: 
+      text: Ugh, you'll pay for that.
       audioFile: {fileID: 0}
     ult:
-      text: 
+      text: Go my children!
       audioFile: {fileID: 0}
     winning:
-      text: 
+      text: You can't escape the night.
       audioFile: {fileID: 0}

@@ -15,7 +15,9 @@ public class DialogueManager : MonoBehaviour
     [SerializeField]
     private Image _portrait;
     [SerializeField]
-    private TextMeshPro _dialogueText;
+    private TextMeshProUGUI _dialogueText;
+    [SerializeField]
+    private TextMeshProUGUI _charName;
     private bool _onCooldown = false;
 
     public enum VoiceLineType
@@ -75,16 +77,23 @@ public class DialogueManager : MonoBehaviour
             }
 
             _dialogueText.text = text;
+            _charName.text = character.name;
             _portrait.sprite = character.PolaroidIcon;
             _dialogueBoxContainer.SetActive(true);
 
+            StartCoroutine(HideDialogueBox());
+
             // Play voiceline logic and HIDE dialogue box a few seconds after the voiceline is over
             // For Sean to implement hehe
-
-            _dialogueBoxContainer.SetActive(false);
-
-            StartCoroutine(VoiceLineCooldown());
         }
+    }
+
+    private IEnumerator HideDialogueBox()
+    {
+        yield return new WaitForSeconds(5.0f);
+        
+        _dialogueBoxContainer.SetActive(false);
+        StartCoroutine(VoiceLineCooldown());
     }
 
     private IEnumerator VoiceLineCooldown()
