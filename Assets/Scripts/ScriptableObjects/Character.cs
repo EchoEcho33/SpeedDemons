@@ -75,6 +75,7 @@ public class Character : ScriptableObject
 
     public void TriggerAbility(RacerState state)
     {
+        DialogueManager.Instance.TriggerVoiceline(this, DialogueManager.VoiceLineType.ULT);
         ability.TriggerAbility(state);
     }
     
