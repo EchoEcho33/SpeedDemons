@@ -16,7 +16,7 @@ public class RaceManager : MonoBehaviour
     [SerializeField]
     private StartFinishCheckpoint startFinishCheckpoint;
     
-    private List<TrackCheckpoint> trackCheckpoints = new ();
+    private List<TrackCheckpoint> trackCheckpoints = new();
     
     [SerializeField]
     private List<StartingGridSpot> startingGrid;
@@ -24,6 +24,10 @@ public class RaceManager : MonoBehaviour
     [Header("Race Info")]
     [SerializeField]
     private List<RacerSelection> racerSelections;
+
+    private RacerState[] racerRankings;
+    
+    private List<int> excludedStartingGridSpots = new();
     
     private List<RacerState> racerStates = new();
     
@@ -33,9 +37,6 @@ public class RaceManager : MonoBehaviour
 
     [SerializeField] public int countdownTimer = 3;
     [SerializeField] private float itemRespawnTime = 10.0f;
-
-    // TODO: This is just a temporary count of how many racers should the manager spawn. The real count is the # of racers in _racerStates
-    public int racerCount = 1;
     
     private List<RacerState> finishedRacers = new();
     
@@ -57,12 +58,6 @@ public class RaceManager : MonoBehaviour
         Instance = this;
         GameManager.Instance.SetGameState(GameState.WaitingToStart);
         StoreCheckpoints();
-    }
-
-    private void Start()
-    {
-        // The function below is broken and doubles the amount of players.
-        // GameManager.Instance.SetGameState(GameState.WaitingToStart);
     }
     
 #if UNITY_EDITOR
@@ -87,20 +82,14 @@ public class RaceManager : MonoBehaviour
     public void StartRace()
     {     
         if (racerSelections.Count == 0) return;
+        
         List<RacerController> racerControllers = GameManager.Instance.GetRacers();
-
-        // TODO: this isnt used anymore, could remove
-        List<StartingGridSpot> remainingStartingGrid = startingGrid;
-        List<int> excluded = new List<int>(); 
+        int racerCount = racerControllers.Count;
+        racerRankings = new RacerState[racerControllers.Count];
         
         for (int i = 0; i < GameManager.Instance.numPlayers; i++)
         {
-            int startingGridIndex = RandomRangeExcept(0, startingGrid.Count, excluded);
-            excluded.Add(startingGridIndex);
-            
-            StartingGridSpot startingGridSpot = startingGrid[startingGridIndex];
-            
-            remainingStartingGrid.Remove(startingGridSpot);
+            int startingGridSpot = GetStartingGridSpot(racerCount);
             
             // TODO: There is no multi character select right now, so all players get the same character. 
             RacerSelection localRacerSelection = racerSelections[i];
@@ -124,31 +113,21 @@ public class RaceManager : MonoBehaviour
             
             player.immobileDuration = countdownTimer;
             player.preventMovement = true;
-
             
             racerControllers.Remove(player);
-            
         }
         
         // must instantiate inputmanager only after all cameras are created, otherwise splitscreen breaks
         PlayerInputManager inputManager = Instantiate(GameManager.Instance.inputManagerPrefab).GetComponent<PlayerInputManager>();
-        inputManager.splitScreen = true;    
-        
+        inputManager.splitScreen = true;
         
         // start after the local selections
         int racerSelectionIndex = GameManager.Instance.numPlayers;
-
-        List<Item> items = GameManager.Instance.items;
             
         GameManager.Instance.UIManager.StartCoroutine("TickCountdown", countdownTimer);
-            
         foreach (RacerController racer in racerControllers)
         {
-            int startingGridIndex = RandomRangeExcept(0, startingGrid.Count, excluded);
-            excluded.Add(startingGridIndex);
-            
-            // FIX
-            StartingGridSpot startingGridSpot = startingGrid[startingGridIndex];
+            int startingGridSpot = GetStartingGridSpot(racerCount);
                 
             // TODO: make a preset of ai characters, just so we don't 
             (Character character, Kart kart, RacerState racerState) = SpawnRacer(racerSelections[racerSelectionIndex], startingGridSpot, false);
@@ -160,23 +139,15 @@ public class RaceManager : MonoBehaviour
                 
             racerSelectionIndex++;
         }
-        // foreach (Item item in items)
-        // {
-        //     item.spawnItem();
-        //     //Transform transform = item.itemObject.GetComponent<Transform>();
-        //     int xCoord = 40 + ((int) (Random.value * 6) * 5);
-        //     int zCoord = -100 - ((int) (Random.value * 6) * 5);
-        //     transform.Translate(xCoord, 0, zCoord);
-        // }
         
         OnRaceStart?.Invoke();
-
     }
 
-    private (Character, Kart, RacerState) SpawnRacer(RacerSelection racerSelection, StartingGridSpot startingGridSpot, bool isPlayer)
+    private (Character, Kart, RacerState) SpawnRacer(RacerSelection racerSelection, int startingGridIndex, bool isPlayer)
     {
         Character character = Instantiate(racerSelection.character);
         Kart kart = Instantiate(racerSelection.kart);
+        StartingGridSpot startingGridSpot = startingGrid[startingGridIndex];
         
         // Initialize kart + character.
         // - Gianluca
@@ -210,27 +181,10 @@ public class RaceManager : MonoBehaviour
                     // ensures singleplayer works
                     kartObject.GetComponent<PlayerInput>().user.UnpairDevices();
                     InputDevice device = GameManager.Instance.JoinedInputDevices.Dequeue(); 
-                    if (device is Gamepad)
-                    {
-                        kartObject.GetComponent<PlayerInput>().SwitchCurrentControlScheme("Gamepad");
-                    }
-                    else if (device is Keyboard)
-                    {
-                        kartObject.GetComponent<PlayerInput>().SwitchCurrentControlScheme("Keyboard");
-                    }
+                    kartObject.GetComponent<PlayerInput>().SwitchCurrentControlScheme(device is Gamepad ? "Gamepad" : "Keyboard");
                     InputUser.PerformPairingWithDevice(device, kartObject.GetComponent<PlayerInput>().user);
-                    
                 }
-                
             }
-            //TODO: remove debug
-            Debug.Log("Printing player's inputs");
-            foreach (InputDevice input in kartObject.GetComponent<PlayerInput>().devices)
-            {
-                Debug.Log(input);
-            }
-
-            print(kartObject.GetComponent<PlayerInput>().currentControlScheme);
             
             GameObject cameraObject = Instantiate(GameManager.Instance.cameraPrefab);
             Camera mainCamera = cameraObject.GetComponent<Camera>();
@@ -251,17 +205,17 @@ public class RaceManager : MonoBehaviour
             cinemachine.OutputChannel = indexChannel(GameManager.Instance.currentCameraChannel);
 
             GameManager.Instance.currentCameraChannel++;
-            
-            
         }
         
         // Setup racer state.
         GameObject racerObject = new GameObject("RacerStateObject");
         RacerState racerState = racerObject.AddComponent<RacerState>();
+        racerState.SetRanking(startingGridIndex);
         racerState.StartRace(startFinishCheckpoint);
         
         // Assign racer state to character.
         racerStates.Add(racerState);
+        racerRankings[startingGridIndex] = racerState;
 
         kartObject.tag = isPlayer ? "Player" : "AI";
         
@@ -329,23 +283,26 @@ public class RaceManager : MonoBehaviour
         gameObject.SetActive(true);
     }
 
-    // lowkey copied this from unity forums
-    // - gianluca
-
-    private static int RandomRangeExcept(int minInclusive, int maxExclusive, List<int> except = null)
+    private int GetStartingGridSpot(int racerCount)
     {
-        IEnumerable<int> allowedRandomNumbers = Enumerable.Range(minInclusive, maxExclusive - minInclusive);
-        if (except != null)
+        int range = racerCount - excludedStartingGridSpots.Count;
+        if (range <= 0)
         {
-            allowedRandomNumbers = allowedRandomNumbers.Except(except);
-        }
-        if (allowedRandomNumbers.Count() == 0)
-        {
-            Debug.LogError("Allowed numbers array is empty! Returning 0");
+            Debug.LogError("No free starting Grid spots! Returning 0");
             return 0;
         }
-        int randomIndex = Random.Range(0, allowedRandomNumbers.Count());
-        return allowedRandomNumbers.ElementAt(randomIndex);
+        
+        int result = Random.Range(0, range);
+        foreach (int spot in excludedStartingGridSpots)
+        {
+            if (result < spot) return result;
+            result++;
+        }
+        
+        excludedStartingGridSpots.Add(result);
+        excludedStartingGridSpots.Sort();
+        
+        return result;
     }
     
     /*
@@ -371,7 +328,6 @@ public class RaceManager : MonoBehaviour
                 return OutputChannels.Default;
         }
     }
-
 
     public List<RacerState> GetRacerStates()
     {

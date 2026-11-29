@@ -207,11 +207,9 @@ public class Drive : MonoBehaviour
     // Make it customizable for different karts at different heights.
     public void CheckGrounded()
     {
-
         Vector3 down = Vector3.down;
         Ray groundCheck;
         
-
         switch (mode)
         {
             case 1: // Snowball
@@ -221,13 +219,11 @@ public class Drive : MonoBehaviour
                 groundCheck = new Ray(sb.position + transform.up * radius, down);
                 isGrounded = Physics.Raycast(groundCheck, out groundHitInfo, 2 * radius, ground);
                 break;
+            
             default:
                 Vector3 centerPos = transform.TransformPoint(kartSphereCollider.center);
-                Debug.Log("CenterPos: " + centerPos);
                 groundCheck = new Ray(centerPos, down);
                 isGrounded = Physics.Raycast(groundCheck, out groundHitInfo, kartSphereCollider.radius * 2, ground);
-                Debug.DrawLine(centerPos, centerPos + down * kartSphereCollider.radius, Color.red, 0.25f);
-                Debug.Log("Hit?" + isGrounded);
                 break;
         }
     }

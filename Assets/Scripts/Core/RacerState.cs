@@ -13,6 +13,8 @@ public class RacerState : MonoBehaviour
     public Action<StartFinishCheckpoint> OnReachedStartFinishCheckpoint;
     private bool isPlayer;
     public int currLap { get; private set;}
+    
+    public int ranking { get; private set;}
 
     public int currAbilityCharge {get; private set;}
 
@@ -49,12 +51,10 @@ public class RacerState : MonoBehaviour
         currLap = 1;
         currAbilityCharge = 0;
 
-        if (RacerController is PlayerController)
+        if (RacerController is PlayerController playerController)
         {
-            PlayerController playerController = RacerController as PlayerController;
             playerController.playerUI.UpdateLap(1);
         }
-        
     }
     
 #if UNITY_EDITOR
@@ -105,13 +105,16 @@ public class RacerState : MonoBehaviour
             currLap++;
             
             //applies from all racers, change after getting Driver to connect with certain racerStates
-            
-            if (RacerController is PlayerController)
+            if (RacerController is PlayerController playerController)
             {
-                PlayerController playerController = RacerController as PlayerController;
                 playerController.playerUI.UpdateLap(currLap);
             }
         }
+    }
+
+    public void SetRanking(int newRanking)
+    {
+        ranking = newRanking;
     }
     
     /// <summary>
@@ -176,9 +179,8 @@ public class RacerState : MonoBehaviour
     public void UpdateBar(int add)
     {
         currAbilityCharge = Mathf.Clamp(0, currAbilityCharge + add, RacerController.Character.abilityCharge);
-        if (RacerController is PlayerController)
+        if (RacerController is PlayerController playerController)
         {
-            PlayerController playerController = RacerController as PlayerController;
             playerController.playerUI.UpdateBar(currAbilityCharge, RacerController.Character.abilityCharge);
         }
     }
@@ -186,9 +188,8 @@ public class RacerState : MonoBehaviour
     public void ResetBar()
     {
         currAbilityCharge = 0;
-        if (RacerController is PlayerController)
+        if (RacerController is PlayerController playerController)
         {
-            PlayerController playerController = RacerController as PlayerController;
             playerController.playerUI.UpdateBar(currAbilityCharge, RacerController.Character.abilityCharge);
         }
     }
@@ -202,9 +203,8 @@ public class RacerState : MonoBehaviour
         {
             _secondaryItem = item;
         }
-        if (RacerController is PlayerController)
+        if (RacerController is PlayerController playerController)
         {
-            PlayerController playerController = RacerController as PlayerController;
             playerController.playerUI.PickUpItem(item);
         }
     }
@@ -218,9 +218,8 @@ public class RacerState : MonoBehaviour
             Item instantiatedItem = Instantiate(_primaryItem, RacerController.transform);
             instantiatedItem.Use(this);
             
-            if (RacerController is PlayerController)
+            if (RacerController is PlayerController playerController)
             {
-                PlayerController playerController = RacerController as PlayerController;
                 playerController.playerUI.UseItem();
             }
             _primaryItem = _secondaryItem;
