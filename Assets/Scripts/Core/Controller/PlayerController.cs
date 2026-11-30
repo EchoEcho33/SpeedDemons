@@ -1,8 +1,5 @@
-﻿using Unity.Cinemachine;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.InputSystem;
-using FMOD.Studio;
-using FMODUnity;
 
 public class PlayerController : RacerController
 {

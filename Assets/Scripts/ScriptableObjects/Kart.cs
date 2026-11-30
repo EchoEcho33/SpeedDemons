@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.Serialization;
 
 [CreateAssetMenu(fileName = "Kart", menuName = "Scriptable Objects/Kart")]
 public class Kart : ScriptableObject
