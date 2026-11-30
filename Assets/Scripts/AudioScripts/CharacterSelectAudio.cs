@@ -1,5 +1,4 @@
 using UnityEngine;
-using FMOD.Studio;
 using FMODUnity;
 
 public class CharacterSelectAudio : MonoBehaviour

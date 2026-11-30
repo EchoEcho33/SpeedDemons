@@ -1,10 +1,7 @@
 using System;
 using System.Collections;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.InputSystem;
-using UnityEngine.ProBuilder.MeshOperations;
 using UnityEngine.UI;
 
 /*
@@ -21,13 +18,18 @@ public class GlobalRaceUI : MonoBehaviour
     [SerializeField] private TextMeshProUGUI countdownText;
 
     private int currCountdownValue;
+    [Header("Dialogue")]
+
+    [SerializeField]
+    public GameObject DialogueContainer;
+    [SerializeField]
+    public Image CharPortrait;
+    [SerializeField]
+    public TextMeshProUGUI Dialogue;
+    [SerializeField]
+    public TextMeshProUGUI CharName;
 
     public event Action CountdownFinished;
-
-    public void Start()
-    {
-
-    }
 
     IEnumerator TickCountdown(int countdown)
     {
