@@ -12,7 +12,14 @@ public class RacerState : MonoBehaviour
     
     public Action<StartFinishCheckpoint> OnReachedStartFinishCheckpoint;
     private bool isPlayer;
+
+    public bool hasFinishedRace { get; private set; }
+
     public int currLap { get; private set;}
+    
+    public int currCheckpoint { get; private set;}
+    
+    public float checkpointProgress { get; private set; }
     
     public int ranking { get; private set;}
 
@@ -55,6 +62,42 @@ public class RacerState : MonoBehaviour
         {
             playerController.playerUI.UpdateLap(1);
         }
+    }
+
+    public void UpdateRaceProgress()
+    {
+        Vector3 prevCheckpointPos = CurrCheckpoint.GetPosition();
+        Vector3 nextCheckpointPos = CurrCheckpoint.nextCheckpoint.GetPosition();
+        Vector3 currRacerPos = RacerController.GetKartPosition();
+        
+        Vector3 ab = nextCheckpointPos - prevCheckpointPos;
+        Vector3 av = currRacerPos - prevCheckpointPos;
+        checkpointProgress = Vector3.Dot(av, ab) / Vector3.Dot(ab, ab);
+    }
+
+    public bool CompareRacerProgress(RacerState racerState)
+    {
+        if (racerState.hasFinishedRace != hasFinishedRace)
+        {
+            return racerState.hasFinishedRace;
+        }
+
+        if (racerState.currLap != currLap)
+        {
+            return racerState.currLap > currLap;
+        }
+        
+        if (racerState.currCheckpoint != currCheckpoint )
+        {
+            return racerState.currCheckpoint > currCheckpoint;
+        }
+        
+        return racerState.checkpointProgress > checkpointProgress;
+    }
+
+    public void OnRacePositionChanged()
+    {
+        
     }
     
 #if UNITY_EDITOR
