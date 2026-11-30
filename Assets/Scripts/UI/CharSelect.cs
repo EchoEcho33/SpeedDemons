@@ -2,9 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEditor;
 using TMPro;
-using Unity.VectorGraphics;
 
 public class CharSelect : MonoBehaviour
 {

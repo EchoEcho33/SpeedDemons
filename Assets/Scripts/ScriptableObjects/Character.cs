@@ -1,7 +1,5 @@
 using System;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.UI;
 
 public enum ECharacterType
 {
@@ -29,7 +27,10 @@ public class Character : ScriptableObject
     public GameObject characterPrefab;
 
     [SerializeField]
-    public Sprite PolaroidIcon;
+    public Sprite PolaroidBG;
+
+    [SerializeField]
+    public Sprite CharacterPortrait;
     
     [HideInInspector]
     public GameObject characterObject;
@@ -75,6 +76,7 @@ public class Character : ScriptableObject
 
     public void TriggerAbility(RacerState state)
     {
+        DialogueManager.Instance.TriggerVoiceline(this, DialogueManager.VoiceLineType.ULT);
         ability.TriggerAbility(state);
     }
     

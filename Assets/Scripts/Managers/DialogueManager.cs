@@ -10,12 +10,11 @@ public class DialogueManager : MonoBehaviour
     // Buffer of time between when voicelines can be called
     [SerializeField]
     private float _voicelineCooldown = 10.0f;
-    [SerializeField]
+
     private GameObject _dialogueBoxContainer;
-    [SerializeField]
     private Image _portrait;
-    [SerializeField]
-    private TextMeshPro _dialogueText;
+    private TextMeshProUGUI _dialogueText;
+    private TextMeshProUGUI _charName;
     private bool _onCooldown = false;
 
     public enum VoiceLineType
@@ -38,6 +37,16 @@ public class DialogueManager : MonoBehaviour
 
         Instance = this;
         DontDestroyOnLoad(gameObject);
+    }
+
+    private void Start()
+    {
+        GlobalRaceUI UIManager = GameManager.Instance.UIManager;
+
+        _dialogueBoxContainer = UIManager.DialogueContainer;
+        _portrait = UIManager.CharPortrait;
+        _dialogueText = UIManager.Dialogue;
+        _charName = UIManager.CharName;
     }
 
     public void TriggerVoiceline(Character character, VoiceLineType voiceLineType)
@@ -75,16 +84,23 @@ public class DialogueManager : MonoBehaviour
             }
 
             _dialogueText.text = text;
-            _portrait.sprite = character.PolaroidIcon;
+            _charName.text = character.GetCharacterType().ToString();
+            _portrait.sprite = character.CharacterPortrait;
             _dialogueBoxContainer.SetActive(true);
 
             // Play voiceline logic and HIDE dialogue box a few seconds after the voiceline is over
             // For Sean to implement hehe
 
-            _dialogueBoxContainer.SetActive(false);
-
-            StartCoroutine(VoiceLineCooldown());
+            // TODO: Set the seconds to a few seconds longer than the voiceline
+            StartCoroutine(DialogueBoxHide(5.0f));
         }
+    }
+
+    private IEnumerator DialogueBoxHide(float seconds)
+    {
+        yield return new WaitForSeconds(seconds);
+        _dialogueBoxContainer.SetActive(false);
+        StartCoroutine(VoiceLineCooldown());
     }
 
     private IEnumerator VoiceLineCooldown()
