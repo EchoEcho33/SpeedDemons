@@ -16,7 +16,8 @@ MonoBehaviour:
   defaultKart: {fileID: 11400000, guid: e02bd2f4712591049aaa1d947beea69f, type: 2}
   ability: {fileID: 0}
   characterPrefab: {fileID: 3657182864814824247, guid: 88f36b32094888c4b99955f7b00cedf2, type: 3}
-  PolaroidIcon: {fileID: 21300000, guid: 7e55a269386c846b2991041d4901fc88, type: 3}
+  PolaroidBG: {fileID: 21300000, guid: de27fe38556b03e41a5df14a38bb3347, type: 3}
+  CharacterPortrait: {fileID: 21300000, guid: 7e55a269386c846b2991041d4901fc88, type: 3}
   characterObject: {fileID: 0}
   VoiceLines:
     passing:
