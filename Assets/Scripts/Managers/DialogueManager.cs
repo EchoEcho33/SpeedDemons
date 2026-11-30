@@ -85,7 +85,7 @@ public class DialogueManager : MonoBehaviour
 
             _dialogueText.text = text;
             _charName.text = character.GetCharacterType().ToString();
-            _portrait.sprite = character.PolaroidIcon;
+            _portrait.sprite = character.CharacterPortrait;
             _dialogueBoxContainer.SetActive(true);
 
             // Play voiceline logic and HIDE dialogue box a few seconds after the voiceline is over

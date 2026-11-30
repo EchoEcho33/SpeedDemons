@@ -17,7 +17,7 @@ public class CharButton : Button
     {
         UIController = canvasObject;
         targetCharacter = c;
-        this.image.sprite = c.PolaroidIcon;
+        this.image.sprite = c.PolaroidBG;
         
         abilityNameBox = ability;
         abilityDescBox = abilityDesc;
