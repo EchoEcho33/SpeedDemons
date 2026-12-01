@@ -1,0 +1,77 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: RacerRanking
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 1
+      compressionQuality: 50
+      maxTextureSize: 2048
+      textureCompression: 0
+      filterMode: 1
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings:
+    - serializedVersion: 4
+      m_BuildTarget: DefaultTexturePlatform
+      m_MaxTextureSize: 4096
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: -1
+      m_TextureCompression: 1
+      m_CompressionQuality: 50
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 0
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    packingSettings:
+      serializedVersion: 2
+      padding: 8
+      blockOffset: 1
+      allowAlphaSplitting: 0
+      enableRotation: 0
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 2800000, guid: 53c90ca4eb646e943a0b540d2443e272, type: 3}
+    - {fileID: 2800000, guid: f4852c80821d2e1469084bbea9652315, type: 3}
+    - {fileID: 2800000, guid: 8eed7eb04fa13414ebf82429c42fd3dd, type: 3}
+    - {fileID: 2800000, guid: dace1a232d590d241a7ae7b438f7ebc0, type: 3}
+    - {fileID: 2800000, guid: f1364f647c0cf7548b5eb1f26480b8f1, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - f4852c80821d2e1469084bbea9652315: 21300000
+    - 8eed7eb04fa13414ebf82429c42fd3dd: 21300000
+    - dace1a232d590d241a7ae7b438f7ebc0: 21300000
+    - f1364f647c0cf7548b5eb1f26480b8f1: 21300000
+    - 53c90ca4eb646e943a0b540d2443e272: 21300000
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: 21300000, guid: f4852c80821d2e1469084bbea9652315, type: 3}
+  - {fileID: 21300000, guid: 8eed7eb04fa13414ebf82429c42fd3dd, type: 3}
+  - {fileID: 21300000, guid: dace1a232d590d241a7ae7b438f7ebc0, type: 3}
+  - {fileID: 21300000, guid: f1364f647c0cf7548b5eb1f26480b8f1, type: 3}
+  - {fileID: 21300000, guid: 53c90ca4eb646e943a0b540d2443e272, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - SD_2
+  - SD_3
+  - SD_4
+  - SD_5
+  - SD_1
+  m_RenderDataMap: {}
+  m_Tag: RacerRanking
+  m_IsVariant: 0

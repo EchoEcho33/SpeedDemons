@@ -25,6 +25,7 @@ public class RaceManager : MonoBehaviour
     [SerializeField]
     private List<RacerSelection> racerSelections;
 
+    [SerializeField]
     private RacerState[] racerRankings;
     
     private List<int> excludedStartingGridSpots = new();
@@ -109,6 +110,7 @@ public class RaceManager : MonoBehaviour
             player.playerUI.playerCamera = player.MainCamera;
             player.playerUI.UpdatePortrait(player.Character.CharacterPortrait);
             player.playerUI.viewport.gameObject.SetActive(false);
+            player.playerUI.player = player;
             
             player.AssignRacerState(localRacerState);
             
@@ -209,9 +211,10 @@ public class RaceManager : MonoBehaviour
         }
         
         // Setup racer state.
-        GameObject racerObject = new GameObject("RacerStateObject");
+        GameObject racerObject = new GameObject($"Racer_{startingGridIndex}");
         RacerState racerState = racerObject.AddComponent<RacerState>();
-        racerState.SetRanking(startingGridIndex);
+        racerState.name = $"RacerState_{startingGridIndex}";
+        racerState.SetRanking(startingGridIndex + 1);
         racerState.StartRace(startFinishCheckpoint);
         
         // Assign racer state to character.
@@ -221,6 +224,36 @@ public class RaceManager : MonoBehaviour
         kartObject.tag = isPlayer ? "Player" : "AI";
         
         return (character, kart, racerState);
+    }
+
+    public void FixedUpdate()
+    {
+        if (racerRankings == null || racerRankings.Length == 0) return;
+        
+        racerRankings[0].UpdateRaceProgress();
+        int index = 1;
+        while (index < racerRankings.Length)
+        {
+            racerRankings[index].UpdateRaceProgress();
+            
+            if (!racerRankings[index].CompareRacerProgress(racerRankings[index - 1]))
+            {
+                int originalIndex = index;
+                int i = index;
+                while (i > 0 && !racerRankings[i].CompareRacerProgress(racerRankings[i - 1]))
+                {
+                    (racerRankings[i] , racerRankings[i - 1]) = (racerRankings[i - 1], racerRankings[i]);
+                    i--;
+                }
+
+                for (int j = i; j <= originalIndex; j++)
+                {
+                    racerRankings[j].SetRanking(j + 1);
+                }
+            }
+            
+            index++;
+        }
     }
 
     public void FinishRace(RacerState racerState)

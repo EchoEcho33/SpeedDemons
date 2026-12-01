@@ -1,11 +1,15 @@
 using System;
 using System.Collections;
+using System.Threading;
 using TMPro;
 using UnityEngine;
+using UnityEngine.U2D;
 using UnityEngine.UI;
 
 public class RaceUI : MonoBehaviour
 {
+    public PlayerController player;
+    
     [Header("UI Elements")]
     [SerializeField]
     private Canvas _mainRaceCanvas;
@@ -20,6 +24,11 @@ public class RaceUI : MonoBehaviour
 
     [SerializeField]
     private Image _characterPortrait;
+
+    [SerializeField] 
+    private Image _racePositionRanking;
+    
+    private CancellationTokenSource _racePositionAnimToken;
 
     [SerializeField]
     private TMP_Text _playerLaps;
@@ -43,13 +52,16 @@ public class RaceUI : MonoBehaviour
 
     public Camera playerCamera;
 
-    public Event countdownFinished; 
+    public Event countdownFinished;
+
+    [Header("UI Elements")]     
+    [SerializeField]
+    private SpriteAtlas racerRankingSprites;
 
     private void Start()
     {
         _primaryItemIcon.enabled = false;
         _secondaryItemIcon.enabled = false;
-        
         
         viewport.gameObject.SetActive(false);
 
@@ -58,7 +70,6 @@ public class RaceUI : MonoBehaviour
         // need to delay ui init so that we can get camera rect from the PlayerInputManager's splitscreen
         // this can also be delayed by a certain amount of time if needed. right now it enables after the countdown is complete
         GameManager.Instance.UIManager.CountdownFinished += OnCountdownFinished;
-        
     }
 
     private void OnCountdownFinished()
@@ -171,10 +182,43 @@ public class RaceUI : MonoBehaviour
         viewport.offsetMax = Vector2.zero;
         viewport.localScale = Vector3.one;
         viewport.gameObject.SetActive(true);
+        UpdateRaceRankingSprite(player.RacerState.ranking);
     }
 
     public void UpdatePortrait(Sprite portrait)
     {
         _characterPortrait.sprite = portrait;
+    }
+
+    public void UpdateRaceRanking(int newRanking, bool isOvertake)
+    {
+        _racePositionAnimToken?.Cancel();
+        _racePositionAnimToken?.Dispose();
+        _racePositionAnimToken = new CancellationTokenSource();
+        
+        AnimateRaceRankingChange(newRanking, isOvertake, _racePositionAnimToken.Token);
+    }
+
+    private void UpdateRaceRankingSprite(int newRanking)
+    {
+        _racePositionRanking.sprite = racerRankingSprites.GetSprite($"SD_{newRanking}");
+    }
+
+    private async void AnimateRaceRankingChange(int newRanking, bool isOvertake, CancellationToken token)
+    {
+        Transform iconTransform = _racePositionRanking.transform;
+        Vector3 startScale = Vector3.one * (isOvertake ? 1.35f : 0.65f);
+        Vector3 endScale = iconTransform.localScale;
+        
+        float elapsedTime = 0.0f;
+        float totalDuration = 0.65f;
+        UpdateRaceRankingSprite(newRanking);
+        while (elapsedTime < totalDuration)
+        {
+            await Awaitable.NextFrameAsync(token);
+            elapsedTime += Time.unscaledDeltaTime;
+            float t = Mathf.Clamp01(elapsedTime / totalDuration);
+            iconTransform.localScale = Vector3.Lerp(startScale, endScale, t * t);
+        }
     }
 }

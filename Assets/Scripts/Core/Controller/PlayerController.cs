@@ -94,7 +94,6 @@ public class PlayerController : RacerController
         {
             ControllerMove();
         } 
-        
         else if (Drive.GetCurrentSpeed() > 0)
         {
             Drive.Decelerate(1.0f, Kart._drag);
