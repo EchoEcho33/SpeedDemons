@@ -110,6 +110,7 @@ public class RaceManager : MonoBehaviour
             player.playerUI.playerCamera = player.MainCamera;
             player.playerUI.UpdatePortrait(player.Character.CharacterPortrait);
             player.playerUI.viewport.gameObject.SetActive(false);
+            player.playerUI.player = player;
             
             player.AssignRacerState(localRacerState);
             
@@ -213,7 +214,7 @@ public class RaceManager : MonoBehaviour
         GameObject racerObject = new GameObject($"Racer_{startingGridIndex}");
         RacerState racerState = racerObject.AddComponent<RacerState>();
         racerState.name = $"RacerState_{startingGridIndex}";
-        racerState.SetRanking(startingGridIndex);
+        racerState.SetRanking(startingGridIndex + 1);
         racerState.StartRace(startFinishCheckpoint);
         
         // Assign racer state to character.
@@ -247,7 +248,7 @@ public class RaceManager : MonoBehaviour
 
                 for (int j = i; j <= originalIndex; j++)
                 {
-                    racerRankings[j].OnRacePositionChanged();
+                    racerRankings[j].SetRanking(j + 1);
                 }
             }
             

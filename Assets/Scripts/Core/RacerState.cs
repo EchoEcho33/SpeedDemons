@@ -21,7 +21,7 @@ public class RacerState : MonoBehaviour
     
     public float checkpointProgress { get; private set; }
     
-    public int ranking { get; private set;}
+    public int ranking { get; private set; }
 
     public int currAbilityCharge {get; private set;}
 
@@ -97,7 +97,6 @@ public class RacerState : MonoBehaviour
 
     public void OnRacePositionChanged()
     {
-        
     }
     
 #if UNITY_EDITOR
@@ -138,14 +137,21 @@ public class RacerState : MonoBehaviour
     public void ReachCheckpoint(TrackCheckpoint checkpoint)
     {
         OnReachedCheckpoint?.Invoke(checkpoint);
+        currCheckpoint = checkpoint.CheckpointID;
+        
         if (isPlayer)
-            UpdateBar(2);
+            UpdateBar(2);   
 
         CurrCheckpoint = checkpoint;
         if (checkpoint is StartFinishCheckpoint startFinishCheckpoint)
         {
             OnReachedStartFinishCheckpoint?.Invoke(startFinishCheckpoint);
             currLap++;
+
+            if (currLap > RaceManager.Instance.maxLaps)
+            {
+                hasFinishedRace = true;
+            }
             
             //applies from all racers, change after getting Driver to connect with certain racerStates
             if (RacerController is PlayerController playerController)
@@ -157,7 +163,14 @@ public class RacerState : MonoBehaviour
 
     public void SetRanking(int newRanking)
     {
+        if (ranking == newRanking) return;
+        int oldRanking = ranking;
         ranking = newRanking;
+        
+        if (RacerController is PlayerController playerController)
+        {
+            playerController.playerUI.UpdateRaceRanking(ranking, newRanking < oldRanking);
+        }
     }
     
     /// <summary>
