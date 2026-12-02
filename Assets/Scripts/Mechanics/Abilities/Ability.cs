@@ -5,8 +5,8 @@ public abstract class Ability : MonoBehaviour
 {
     public abstract void TriggerAbility(RacerState state);
 
-    private string abilityName;
-    private string description;
+    protected string abilityName;
+    protected string description;
     private Sprite icon;
 
     public string getAbilityName()
