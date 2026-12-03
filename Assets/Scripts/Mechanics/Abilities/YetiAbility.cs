@@ -7,6 +7,11 @@ public class YetiAbility : Ability
     [SerializeField]
     private float _speedLossMultiplier = 0.75f;
 
+    public void Start()
+    {
+        abilityName = "Deep Freeze";
+        description = "Summon a blizzard that freezes other racers and slows them down.";
+    }
     public override void TriggerAbility(RacerState state)
     {
         foreach (RacerState racer in RaceManager.Instance.GetRacerStates())
