@@ -22,5 +22,8 @@ public class MothmanAbility : Ability
     [SerializeField, Min(1)]
     private float _debuffDuration = 2.0f;
 
-    
+    public override void TriggerAbility(RacerState state)
+    {
+        return;
+    }
 }
