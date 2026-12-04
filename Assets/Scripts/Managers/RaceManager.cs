@@ -84,6 +84,8 @@ public class RaceManager : MonoBehaviour
     public void StartRace()
     {     
         if (racerSelections.Count == 0) return;
+
+        enabled = false;
         
         List<RacerController> racerControllers = GameManager.Instance.GetRacers();
         int racerCount = racerControllers.Count;
@@ -145,6 +147,7 @@ public class RaceManager : MonoBehaviour
         }
         
         OnRaceStart?.Invoke();
+        enabled = true;
     }
 
     private (Character, Kart, RacerState) SpawnRacer(RacerSelection racerSelection, int startingGridIndex, bool isPlayer)
@@ -228,6 +231,8 @@ public class RaceManager : MonoBehaviour
         int index = 1;
         while (index < racerRankings.Length)
         {
+            if (!racerRankings[index]) return;
+            
             racerRankings[index].UpdateRaceProgress();
             
             if (!racerRankings[index].CompareRacerProgress(racerRankings[index - 1]))
@@ -272,6 +277,8 @@ public class RaceManager : MonoBehaviour
             GameManager.Instance.UIManager.TickTimer(seconds);
             await Awaitable.WaitForSecondsAsync(1.0f, destroyCancellationToken);
         }
+        
+        GameManager.Instance.UIManager.TickTimer(1);
         GameManager.Instance.SetGameState(GameState.FinishedMatch);
     }
 

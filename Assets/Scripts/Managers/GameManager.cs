@@ -76,7 +76,9 @@ public class GameManager : MonoBehaviour
     public string ScenePath {get; private set;}
     // for cinemachine brain channel setup
     [HideInInspector]
-    public int currentCameraChannel = 1; 
+    public int currentCameraChannel = 1;
+    
+    public List<RacerState> finishedRacerStates = new();
     
     private void Awake()
     {

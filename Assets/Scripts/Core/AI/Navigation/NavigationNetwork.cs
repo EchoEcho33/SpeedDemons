@@ -389,6 +389,7 @@ public class NavigationNetwork : MonoBehaviour
 
     private void OnEnable()
     {
+        if (Application.isPlaying) return;
         ClearNetwork();
         GenerateNetwork();
     }
