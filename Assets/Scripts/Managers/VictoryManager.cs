@@ -18,19 +18,20 @@ public class VictoryManager : MonoBehaviour
         {
             if (racerStates[i] == null) break;
             GameObject podiumPos = new GameObject();
-            podiumPos.transform.position = racerStates[i].transform.position;
-            SpawnRacerModel(racerStates[i].selectedCharacter, racerStates[i].selectedKart, podiumPos);
+            SpawnRacerModel(racerStates[i].selectedCharacter, racerStates[i].selectedKart, podiumPositions[i]);
         }
     }
     
-    private void SpawnRacerModel(Character character, Kart kart, GameObject spawnLocation)
+    private void SpawnRacerModel(Character character, Kart kart, Vector3 spawnLocation)
     {
         // Initialize kart + character.
-        GameObject kartObject = Instantiate(kart.kartPrefab, spawnLocation.transform);
+        GameObject kartObject = Instantiate(kart.kartPrefab);
         // ensures player cannot control the default playerinput
         Destroy(kartObject.GetComponent<PlayerInput>());
         
-        kartObject.transform.position = spawnLocation.transform.position;
+        kartObject.transform.position = spawnLocation;
+        kartObject.transform.rotation = Quaternion.identity;
+        
         
         // GameObject kartObject = Instantiate(kart.kartPrefab, spawnLocation.transform);
         // TODO - Gianluca: Had to change this to be 2 since one of the powerups messed up the order.

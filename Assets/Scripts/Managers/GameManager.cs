@@ -137,7 +137,11 @@ public class GameManager : MonoBehaviour
 
     private void HandleGameStateSetMainMenu()
     {
-        
+        foreach (RacerState racerState in finishedRacerStates)
+        {
+            Destroy(racerState);
+        }
+        finishedRacerStates.Clear();
     }
 
     private void HandleGameStateSetLobby()

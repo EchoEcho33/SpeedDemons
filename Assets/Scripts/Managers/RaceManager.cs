@@ -168,9 +168,9 @@ public class RaceManager : MonoBehaviour
         // - Gianluca
         // The racerselection should eventually contain a new field that holds the input preference of this player for 4 players. 
         GameObject kartObject = Instantiate(kart.kartPrefab, startingGridSpot.GetSpawnPoint(), kart.kartPrefab.transform.rotation);
-       
         if (!isPlayer)
         {
+            kartObject.GetComponent<PlayerInput>().enabled = false;
             Destroy(kartObject.GetComponent<PlayerInput>());
         }
         
@@ -229,6 +229,8 @@ public class RaceManager : MonoBehaviour
         racerState.name = $"RacerState_{startingGridIndex}";
         racerState.SetRanking(startingGridIndex + 1);
         racerState.StartRace(startFinishCheckpoint);
+        racerState.selectedCharacter = racerSelection.character;
+        racerState.selectedKart = racerSelection.kart;
         
         // Assign racer state to character.
         racerStates.Add(racerState);
@@ -248,8 +250,6 @@ public class RaceManager : MonoBehaviour
         while (index < racerRankings.Length)
         {
             if (!racerRankings[index]) return;
-            
-            racerRankings[index].UpdateRaceProgress();
             
             if (!racerRankings[index].CompareRacerProgress(racerRankings[index - 1]))
             {
@@ -274,6 +274,7 @@ public class RaceManager : MonoBehaviour
     public void FinishRace(RacerState racerState)
     {
         finishedRacers.Add(racerState);
+        DontDestroyOnLoad(racerState);
 
         if (racerState.RacerController is PlayerController playerController)
         {
@@ -294,6 +295,7 @@ public class RaceManager : MonoBehaviour
             await Awaitable.WaitForSecondsAsync(1.0f, destroyCancellationToken);
         }
         
+        GameManager.Instance.finishedRacerStates = finishedRacers;
         GameManager.Instance.UIManager.TickTimer(1);
         GameManager.Instance.SetGameState(GameState.FinishedMatch);
     }
@@ -346,13 +348,12 @@ public class RaceManager : MonoBehaviour
         int result = Random.Range(0, range);
         foreach (int spot in excludedStartingGridSpots)
         {
-            if (result < spot) return result;
+            if (result < spot) break;
             result++;
         }
         
         excludedStartingGridSpots.Add(result);
         excludedStartingGridSpots.Sort();
-        
         return result;
     }
     

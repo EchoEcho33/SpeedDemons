@@ -85,6 +85,8 @@ public class RacerState : MonoBehaviour
 
     public bool CompareRacerProgress(RacerState racerState)
     {
+        if (racerState == null) return false;
+        
         if (racerState.hasFinishedRace != hasFinishedRace)
         {
             return racerState.hasFinishedRace;
