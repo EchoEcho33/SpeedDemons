@@ -33,7 +33,8 @@ public class RacerState : MonoBehaviour
     public enum Debuff
     {
         SPINOUT,
-        SPEEDREDUCTION
+        SPEEDREDUCTION,
+        MIRRORED
     }
 
     public enum Buff
@@ -309,6 +310,9 @@ public class RacerState : MonoBehaviour
             case Debuff.SPEEDREDUCTION:
                 DebuffSpeedReduction(2f, 0.8f);
                 break;
+            case Debuff.MIRRORED:
+                DebuffMirrored(10f);
+                break;
         }
     }
 
@@ -329,6 +333,9 @@ public class RacerState : MonoBehaviour
                 break;
             case Debuff.SPEEDREDUCTION:
                 DebuffSpeedReduction(timer, multiplier);
+                break;
+            case Debuff.MIRRORED:
+                DebuffMirrored(timer);
                 break;
         }
     }
@@ -362,6 +369,20 @@ public class RacerState : MonoBehaviour
             multiplier = 0.8f;
 
         RacerController.Drive.ApplyMultiplier(timer, multiplier);
+    }
+
+    private void DebuffMirrored(float timer)
+    {
+        StartCoroutine(DebuffMirroredTimer(timer));
+    }
+
+    IEnumerator DebuffMirroredTimer(float timer)
+    {
+        RacerController.Mirrored = true;
+
+        yield return new WaitForSeconds(timer);
+
+        RacerController.Mirrored = false;
     }
 
     public void ApplyBuff(Buff buff)
