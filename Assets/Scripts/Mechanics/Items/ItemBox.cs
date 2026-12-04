@@ -10,7 +10,11 @@ public class ItemBox : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Player") || other.gameObject.CompareTag("AI"))
         {
-            Item randomItem = GameManager.Instance.GetRandomItem();
+            // Attempt To Get Racer State to get Item based on Ranking
+            other.TryGetComponent<Drive>(out var drive);
+            RacerState targetRacerState = drive.Racer.RacerState;
+
+            Item randomItem = GameManager.Instance.GetRandomItem(targetRacerState.ranking);
             
             if (other.gameObject.CompareTag("Player"))
             {

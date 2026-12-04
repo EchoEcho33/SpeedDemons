@@ -66,6 +66,10 @@ public class GameManager : MonoBehaviour
     [Header("Databases")]
     [SerializeField]
     public List<Item> items;
+    // Sorted Item Lists
+    private List<Item> commonItems = new List<Item>();
+    private List<Item> uncommonItems = new List<Item>();
+    private List<Item> rareItems = new List<Item>();
 
     [SerializeField]
     public List<Character> characters;
@@ -101,6 +105,26 @@ public class GameManager : MonoBehaviour
     {
         // For testing purposes, the default value forces a match to start.
         SetGameState(startingGameState);
+
+        // Divide Items into Categories
+        foreach (Item item in items)
+        {
+            switch (item.getItemRarity())
+            {
+                case Item.Rarity.COMMON:
+                    commonItems.Add(item);
+                    break;
+                case Item.Rarity.UNCOMMON:
+                    uncommonItems.Add(item);
+                    break;
+                case Item.Rarity.RARE:
+                    rareItems.Add(item);
+                    break;
+                default:
+                    commonItems.Add(item);
+                    break;
+            }
+        }
     }
 
     public void SetGameState(GameState newGameState)
@@ -197,10 +221,45 @@ public class GameManager : MonoBehaviour
         return new List<RacerController>(_racers);
     }
 
-    // TODO add weights to rarities
-    public Item GetRandomItem()
+    public Item GetRandomItem(int ranking = 3)
     {
-        return items[Random.Range(0,items.Count)];
+        // Scale Rates Based On Ranking
+        int commonRate = (int)(85.5 - (-9.5 * ranking));
+        int uncommonRate = (int)(2 + (ranking * 15.2) + (System.Math.Pow(ranking, 2) * -1.8));
+
+        // RNG Generator
+        int rnjesus = Random.Range(0, 100);
+
+        if (rnjesus < commonRate)
+        {
+            // Common Items
+            return commonItems[Random.Range(0, commonItems.Count)];
+        }
+        else if (rnjesus >= commonRate && rnjesus < commonRate + uncommonRate)
+        {
+            // Uncommon Items
+            return uncommonItems[Random.Range(0, uncommonItems.Count)];
+        }
+        else if (rnjesus >= commonRate + uncommonRate)
+        {
+            // Rare Items 
+            Item item = rareItems[Random.Range(0, rareItems.Count)];
+
+            // Loop Until New Item if #1 Player Gets Feather
+            if (ranking == 1)
+            {
+                while (item.getItemId().Equals("Thunderbird Feather"))
+                {
+                    item = rareItems[Random.Range(0, rareItems.Count)];
+                }
+
+            }
+
+            return item;
+        }
+
+        // Something went horribly wrong, just choose anything
+        return items[Random.Range(0, items.Count)];
     }
     
     // cleanup func for all the new variables

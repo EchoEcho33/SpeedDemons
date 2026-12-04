@@ -158,6 +158,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2323dfd1778e94268bf7cf65b6a65ee4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlightGlob
+  _gravity: 9.8
+  heightAboveTrack: 0.1
   scalar: 2
   duration: 3
 --- !u!135 &4993792940756430165
