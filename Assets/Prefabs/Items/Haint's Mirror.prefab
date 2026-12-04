@@ -46,5 +46,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HaintsMirror
   _itemId: Haint's Mirror
   _rarity: 2
-  _icon: {fileID: 21300000, guid: fd94e7534162fdb43a4bb04ff5e4ccaf, type: 3}
+  _icon: {fileID: 21300000, guid: 57551a50209f200448811e642b2b91ac, type: 3}
   duration: 10
+  _curseVFX: {fileID: 2126664688779862813, guid: ab037f1b82b350045969d527e41d2c81, type: 3}
