@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class BlightGlob : MonoBehaviour
+public class BlightGlob : Trap
 {
     [SerializeField]
     private float scalar;

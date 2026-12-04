@@ -46,6 +46,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 984a00d373c15804cbc6883d8859263d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HydraPlanePuddle
+  _gravity: 9.8
+  heightAboveTrack: 0.1
   duration: 30
   spinOutDuration: 2
   puddleWidth: 1
