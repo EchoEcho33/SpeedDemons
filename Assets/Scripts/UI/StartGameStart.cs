@@ -16,6 +16,12 @@ public class StartGameStart : MonoBehaviour
         GameManager.Instance.LoadScene("Scenes/MAIN/InputSelect");
     }
 
+    public void ReturnToMenu()
+    {
+        GameManager.Instance.SetGameState(GameState.MainMenu);
+        GameManager.Instance.LoadScene("Scenes/MAIN/MainMenu");
+    }
+
     public void Credits()
     {
         GameManager.Instance.LoadScene("Scenes/MAIN/Credits");
