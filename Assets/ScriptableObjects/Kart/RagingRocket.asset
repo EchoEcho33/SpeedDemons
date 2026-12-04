@@ -16,7 +16,7 @@ MonoBehaviour:
   _maxAcceleration: 10
   _brakeStrength: 10
   _drag: 4
-  _turnRadius: 1
+  _turnRadius: 2
   _traction: 0
   kartPrefab: {fileID: 7603069183561121243, guid: 3907e2c9423f0a94d9d383f252076fff, type: 3}
   kartObject: {fileID: 0}

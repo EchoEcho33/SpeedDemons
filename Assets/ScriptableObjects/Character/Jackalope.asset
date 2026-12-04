@@ -17,7 +17,7 @@ MonoBehaviour:
   ability: {fileID: 5024489259594680787, guid: 7b909cfdec63c8649b3a8c226487ba09, type: 3}
   characterPrefab: {fileID: 4523349995056257464, guid: ddcc9720de996784a97352b431de05e8, type: 3}
   PolaroidBG: {fileID: 21300000, guid: 5631f299af8d5b641a8ada271508ffed, type: 3}
-  CharacterPortrait: {fileID: 21300000, guid: 141063a97793c9f409977a8ffce2dcf2, type: 3}
+  CharacterPortrait: {fileID: 21300000, guid: ded19ad6137cab2478cc7ced2f20b4f5, type: 3}
   characterObject: {fileID: 0}
   abilityCharge: 20
   voiceLineName: 2
