@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1546091016873606344}
-  - component: {fileID: 6127397288942069067}
+  - component: {fileID: 7662845225951731034}
   m_Layer: 0
   m_Name: Haint's Mirror
   m_TagString: Untagged
@@ -32,7 +32,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &6127397288942069067
+--- !u!114 &7662845225951731034
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -41,7 +41,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 4559633820259750459}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 37cc2f91ef391264ba7b8d32e7a304fe, type: 3}
+  m_Script: {fileID: 11500000, guid: 371adfbc93edf734c8cac286de1f005b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HaintsMirror
   _itemId: Haint's Mirror

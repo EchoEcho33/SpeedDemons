@@ -29,7 +29,7 @@ public class HaintsMirror : Item
                     continue;
                 }
 
-                //if (targetRacerState.Equals(racer)) { continue; }
+                if (targetRacerState.Equals(racer)) { continue; }
                 
                 targetRacerState.ApplyDebuff(RacerState.Debuff.MIRRORED, duration, 0); // Multiplier Does Not Matter
 

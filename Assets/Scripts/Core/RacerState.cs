@@ -313,6 +313,7 @@ public class RacerState : MonoBehaviour
                 break;
             case Debuff.MIRRORED:
                 DebuffMirrored(10f);
+                break;
             case Debuff.ABILITYPOINTDRAIN:
                 AbilityPointDrain(3);
                 break;
@@ -339,6 +340,7 @@ public class RacerState : MonoBehaviour
                 break;
             case Debuff.MIRRORED:
                 DebuffMirrored(timer);
+                break;
             case Debuff.ABILITYPOINTDRAIN:
                 AbilityPointDrain(3);
                 break;
