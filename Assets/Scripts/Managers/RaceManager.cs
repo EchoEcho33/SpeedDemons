@@ -58,11 +58,17 @@ public class RaceManager : MonoBehaviour
         Instance = this;
         
         if (!GameManager.Instance) return;
+        
+        // StoreCheckpoints();
+    }
+
+    private void Start()
+    {
         GameManager.Instance.SetGameState(GameState.WaitingToStart);
         StoreCheckpoints();
     }
     
-#if UNITY_EDITOR
+/*#if UNITY_EDITOR
     private void OnEnable()
     {
         if (Instance != null && Instance != this)
@@ -79,11 +85,13 @@ public class RaceManager : MonoBehaviour
     {
         if (Instance == this) Instance = null;
     }
-#endif
+#endif*/
     
     public void StartRace()
-    {     
+    {
         if (racerSelections.Count == 0) return;
+
+        enabled = false;
         
         List<RacerController> racerControllers = GameManager.Instance.GetRacers();
         int racerCount = racerControllers.Count;
@@ -95,6 +103,8 @@ public class RaceManager : MonoBehaviour
             
             // TODO: There is no multi character select right now, so all players get the same character. 
             RacerSelection localRacerSelection = GameManager.Instance.LocalRacerSelections[GameManager.Instance.JoinedInputDevices.Peek()];
+            
+            
             if (localRacerSelection.kart == null || localRacerSelection.character == null)
             {
                 Debug.LogError("Player" + i + "Character Selection not found.");
@@ -145,6 +155,7 @@ public class RaceManager : MonoBehaviour
         }
         
         OnRaceStart?.Invoke();
+        enabled = true;
     }
 
     private (Character, Kart, RacerState) SpawnRacer(RacerSelection racerSelection, int startingGridIndex, bool isPlayer)
@@ -177,10 +188,18 @@ public class RaceManager : MonoBehaviour
             if (GameManager.Instance.JoinedInputDevices.Any())
             {
                 // ensures singleplayer works
-                kartObject.GetComponent<PlayerInput>().user.UnpairDevices();
+                print(GameManager.Instance.JoinedInputDevices.Peek());
+                
+                // kartObject.GetComponent<PlayerInput>().user.UnpairDevices();
                 InputDevice device = GameManager.Instance.JoinedInputDevices.Dequeue(); 
-                kartObject.GetComponent<PlayerInput>().SwitchCurrentControlScheme(device is Gamepad ? "Gamepad" : "Keyboard");
-                InputUser.PerformPairingWithDevice(device, kartObject.GetComponent<PlayerInput>().user);
+                
+                PlayerInput playerInput = kartObject.GetComponent<PlayerInput>();
+                string controlScheme = device is Gamepad ? "Gamepad" : "Keyboard";
+
+                playerInput.SwitchCurrentControlScheme(controlScheme, device);
+                
+                // kartObject.GetComponent<PlayerInput>().SwitchCurrentControlScheme(device is Gamepad ? "Gamepad" : "Keyboard");
+                // InputUser.PerformPairingWithDevice(device, kartObject.GetComponent<PlayerInput>().user);
             }
             
             GameObject cameraObject = Instantiate(GameManager.Instance.cameraPrefab);
@@ -228,6 +247,8 @@ public class RaceManager : MonoBehaviour
         int index = 1;
         while (index < racerRankings.Length)
         {
+            if (!racerRankings[index]) return;
+            
             racerRankings[index].UpdateRaceProgress();
             
             if (!racerRankings[index].CompareRacerProgress(racerRankings[index - 1]))
@@ -272,6 +293,8 @@ public class RaceManager : MonoBehaviour
             GameManager.Instance.UIManager.TickTimer(seconds);
             await Awaitable.WaitForSecondsAsync(1.0f, destroyCancellationToken);
         }
+        
+        GameManager.Instance.UIManager.TickTimer(1);
         GameManager.Instance.SetGameState(GameState.FinishedMatch);
     }
 

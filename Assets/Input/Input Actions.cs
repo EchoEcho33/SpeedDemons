@@ -145,6 +145,15 @@ public partial class @InputManager: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Respawn"",
+                    ""type"": ""Button"",
+                    ""id"": ""17119689-5546-4126-86dd-1e6fabc3a686"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -299,6 +308,28 @@ public partial class @InputManager: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": "";Keyboard"",
                     ""action"": ""Trick"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""863932ae-c0f7-4adc-9b56-14decb6e4839"",
+                    ""path"": ""<Gamepad>/dpad/down"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Gamepad"",
+                    ""action"": ""Respawn"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""b7b39c8b-7743-4021-a5aa-8142be68bd1d"",
+                    ""path"": ""<Keyboard>/escape"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard"",
+                    ""action"": ""Respawn"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -530,6 +561,7 @@ public partial class @InputManager: IInputActionCollection2, IDisposable
         m_Driving_Ability = m_Driving.FindAction("Ability", throwIfNotFound: true);
         m_Driving_UseItem = m_Driving.FindAction("UseItem", throwIfNotFound: true);
         m_Driving_Trick = m_Driving.FindAction("Trick", throwIfNotFound: true);
+        m_Driving_Respawn = m_Driving.FindAction("Respawn", throwIfNotFound: true);
         // CharSelect
         m_CharSelect = asset.FindActionMap("CharSelect", throwIfNotFound: true);
         m_CharSelect_Select = m_CharSelect.FindAction("Select", throwIfNotFound: true);
@@ -622,6 +654,7 @@ public partial class @InputManager: IInputActionCollection2, IDisposable
     private readonly InputAction m_Driving_Ability;
     private readonly InputAction m_Driving_UseItem;
     private readonly InputAction m_Driving_Trick;
+    private readonly InputAction m_Driving_Respawn;
     /// <summary>
     /// Provides access to input actions defined in input action map "Driving".
     /// </summary>
@@ -657,6 +690,10 @@ public partial class @InputManager: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Driving/Trick".
         /// </summary>
         public InputAction @Trick => m_Wrapper.m_Driving_Trick;
+        /// <summary>
+        /// Provides access to the underlying input action "Driving/Respawn".
+        /// </summary>
+        public InputAction @Respawn => m_Wrapper.m_Driving_Respawn;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -701,6 +738,9 @@ public partial class @InputManager: IInputActionCollection2, IDisposable
             @Trick.started += instance.OnTrick;
             @Trick.performed += instance.OnTrick;
             @Trick.canceled += instance.OnTrick;
+            @Respawn.started += instance.OnRespawn;
+            @Respawn.performed += instance.OnRespawn;
+            @Respawn.canceled += instance.OnRespawn;
         }
 
         /// <summary>
@@ -730,6 +770,9 @@ public partial class @InputManager: IInputActionCollection2, IDisposable
             @Trick.started -= instance.OnTrick;
             @Trick.performed -= instance.OnTrick;
             @Trick.canceled -= instance.OnTrick;
+            @Respawn.started -= instance.OnRespawn;
+            @Respawn.performed -= instance.OnRespawn;
+            @Respawn.canceled -= instance.OnRespawn;
         }
 
         /// <summary>
@@ -956,6 +999,13 @@ public partial class @InputManager: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnTrick(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Respawn" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnRespawn(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "CharSelect" which allows adding and removing callbacks.

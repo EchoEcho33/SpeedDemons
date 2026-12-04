@@ -44,7 +44,7 @@ public class RacerRecorder : MonoBehaviour
     
     bool IsRecording = false;
 
-    private void Start()
+    private void OnEnable()
     {
         RaceManager.Instance.OnRaceStart += OnRaceStart;
     }
