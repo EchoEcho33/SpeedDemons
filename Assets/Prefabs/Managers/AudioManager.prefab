@@ -113,3 +113,185 @@ MonoBehaviour:
       Data3: -1936969290
       Data4: -1008638776
     Path: event:/Music/MainGameMusic
+  <voiceLines>k__BackingField:
+  - Guid:
+      Data1: -1533514540
+      Data2: 1104618675
+      Data3: 1498012347
+      Data4: 1839605899
+    Path: event:/Voice Lines/Nessie/NessiePassing
+  - Guid:
+      Data1: 6799892
+      Data2: 1216946645
+      Data3: -1794928762
+      Data4: -1030197183
+    Path: event:/Voice Lines/Nessie/NessingGettingPassed
+  - Guid:
+      Data1: -73767426
+      Data2: 1090508978
+      Data3: 1876089247
+      Data4: 798176080
+    Path: event:/Voice Lines/Nessie/NessieHittingYou
+  - Guid:
+      Data1: -1764231270
+      Data2: 1214655541
+      Data3: 1258229676
+      Data4: -780517825
+    Path: event:/Voice Lines/Nessie/NessieGettingHit
+  - Guid:
+      Data1: 1008709552
+      Data2: 1113902692
+      Data3: -1794656858
+      Data4: -211171408
+    Path: event:/Voice Lines/Nessie/NessieUlt
+  - Guid:
+      Data1: 1081652958
+      Data2: 1087282994
+      Data3: -2125978744
+      Data4: 797890163
+    Path: event:/Voice Lines/Nessie/NessieWinning
+  - Guid:
+      Data1: -1264264698
+      Data2: 1307061229
+      Data3: 1267034510
+      Data4: 1288149182
+    Path: event:/Voice Lines/Nessie/NessieSounds
+  - Guid:
+      Data1: 2046964736
+      Data2: 1186911235
+      Data3: -439260515
+      Data4: 158412302
+    Path: event:/Voice Lines/Yeti/YetiPassing
+  - Guid:
+      Data1: -864580140
+      Data2: 1334554624
+      Data3: 288488590
+      Data4: -1957133758
+    Path: event:/Voice Lines/Yeti/YetiGettingPassed
+  - Guid:
+      Data1: 368485153
+      Data2: 1114309028
+      Data3: 556707752
+      Data4: -160671439
+    Path: event:/Voice Lines/Yeti/YetiHittingYou
+  - Guid:
+      Data1: 1558699760
+      Data2: 1145950900
+      Data3: 1896310157
+      Data4: -618764999
+    Path: event:/Voice Lines/Yeti/YetiGettingHit
+  - Guid:
+      Data1: -1562508834
+      Data2: 1334637003
+      Data3: -1903802453
+      Data4: 33361933
+    Path: event:/Voice Lines/Yeti/YetiUlt
+  - Guid:
+      Data1: 2093396720
+      Data2: 1245332056
+      Data3: -1929862232
+      Data4: -1526399631
+    Path: event:/Voice Lines/Yeti/YetiWinning
+  - Guid:
+      Data1: -364605025
+      Data2: 1217406027
+      Data3: -153096015
+      Data4: -1751699289
+    Path: event:/Voice Lines/Yeti/YetiSounds
+  - Guid:
+      Data1: 756864499
+      Data2: 1245643123
+      Data3: 1236196227
+      Data4: 1537711773
+    Path: event:/Voice Lines/Jackalope/JackPassing
+  - Guid:
+      Data1: 752941096
+      Data2: 1254596957
+      Data3: -686550641
+      Data4: 762232353
+    Path: event:/Voice Lines/Jackalope/JackGettingPassed
+  - Guid:
+      Data1: 609878204
+      Data2: 1243371526
+      Data3: -2078066010
+      Data4: 1915468318
+    Path: event:/Voice Lines/Jackalope/JackHittingYou
+  - Guid:
+      Data1: 928705406
+      Data2: 1142892786
+      Data3: 1552330403
+      Data4: -1821874316
+    Path: event:/Voice Lines/Jackalope/JackGettingHit
+  - Guid:
+      Data1: -223445749
+      Data2: 1281478898
+      Data3: 740318361
+      Data4: 1428133748
+    Path: event:/Voice Lines/Jackalope/JackUlt
+  - Guid:
+      Data1: 136510425
+      Data2: 1112456892
+      Data3: -560420946
+      Data4: 2106925575
+    Path: event:/Voice Lines/Jackalope/JackWinning
+  - Guid:
+      Data1: 1373636075
+      Data2: 1318952887
+      Data3: -1529629525
+      Data4: 1058359207
+    Path: event:/Voice Lines/Jackalope/JackSounds
+  - Guid:
+      Data1: 1821749653
+      Data2: 1144843024
+      Data3: 2058453938
+      Data4: 35724280
+    Path: event:/Voice Lines/Mothman/MothmanPassing
+  - Guid:
+      Data1: -133611031
+      Data2: 1161200107
+      Data3: -1136514166
+      Data4: 2086072361
+    Path: event:/Voice Lines/Mothman/MothmanGettingPassed
+  - Guid:
+      Data1: -354113506
+      Data2: 1105598385
+      Data3: 1237662099
+      Data4: 1112901024
+    Path: event:/Voice Lines/Mothman/MothmanHittingYou
+  - Guid:
+      Data1: 469821119
+      Data2: 1166718308
+      Data3: -1459983181
+      Data4: 328120618
+    Path: event:/Voice Lines/Mothman/MothmanGettingHit
+  - Guid:
+      Data1: -995236035
+      Data2: 1233319553
+      Data3: -1985560686
+      Data4: -227422670
+    Path: event:/Voice Lines/Mothman/MothmanUlt
+  - Guid:
+      Data1: -546136068
+      Data2: 1140173675
+      Data3: 1285688246
+      Data4: -1537090242
+    Path: event:/Voice Lines/Mothman/MothmanWinning
+  - Guid:
+      Data1: -480566309
+      Data2: 1102409111
+      Data3: 1706175873
+      Data4: 145258255
+    Path: event:/Voice Lines/Mothman/MothmanSounds
+  <RouxVoiceLines>k__BackingField:
+  - Guid:
+      Data1: -1327333482
+      Data2: 1285519599
+      Data3: 1916282017
+      Data4: 1477685086
+    Path: event:/Voice Lines/Roux/Start
+  - Guid:
+      Data1: 259666281
+      Data2: 1230685557
+      Data3: 1317337505
+      Data4: -757976840
+    Path: event:/Voice Lines/Roux/Stop

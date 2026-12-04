@@ -1,5 +1,6 @@
 using UnityEngine;
 using FMODUnity;
+using System.Collections.Generic;
 
 public class AudioEvents : MonoBehaviour
 {
@@ -19,6 +20,9 @@ public class AudioEvents : MonoBehaviour
     [field: Header("Music")]
     [field: SerializeField] public EventReference characterSelectMusic {get; private set;}
     [field: SerializeField] public EventReference mainGameMusic {get; private set;}
+    [field: Header("Voice Lines")]
+    [field: SerializeField] public List<EventReference> voiceLines {get; private set;}
+    [field: SerializeField] public List<EventReference> RouxVoiceLines {get; private set;}
 
     private void Awake()
     {
