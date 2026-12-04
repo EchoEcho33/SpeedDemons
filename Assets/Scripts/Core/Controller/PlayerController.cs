@@ -20,7 +20,9 @@ public class PlayerController : RacerController
     private InputAction useItem;
 
     private InputAction trick;
-    
+
+    private InputAction respawn; 
+        
     public override void InitializeDrive()
     {
         print(Kart.kartObject);
@@ -44,6 +46,8 @@ public class PlayerController : RacerController
         useItem = input.actions.FindAction("UseItem");
 
         trick = input.actions.FindAction("Trick");
+        
+        respawn = input.actions.FindAction("Respawn");
     }
     
     private void FixedUpdate()
@@ -144,6 +148,11 @@ public class PlayerController : RacerController
                 RacerState.ResetBar();
                 Character.TriggerAbility(RacerState);
             }
+        }
+
+        if (respawn.IsPressed())
+        {
+            RacerState.Respawn();
         }
 
         if (useItem.IsPressed())
