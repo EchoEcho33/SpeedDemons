@@ -31,6 +31,10 @@ public class RacerState : MonoBehaviour
     private bool _onItemCooldown = false;
 
     private Coroutine _vfxTimer;
+    
+    // TODO: THIS IS BAD
+    public Character selectedCharacter;
+    public Kart selectedKart;
 
     public enum Debuff
     {
