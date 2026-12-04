@@ -130,7 +130,7 @@ public class Drive : MonoBehaviour
 
             //rigidbody.linearVelocity = kart._turnRadius * turnDirection * turnMultiplier * rigidbody.linearVelocity * Time.fixedDeltaTime / 100;
 
-            float steerScaling = .25f * Math.Abs(m_currentSpeed / kart._maxSpeed);
+            float steerScaling = .03f * m_currentSpeed;
 
             // transform.Rotate(0, kart._turnRadius * turnDirection * turnMultiplier * m_currentSpeed * Time.fixedDeltaTime, 0, Space.Self);
             float turnAmount = turnDirection * ((kart._turnRadius - steerScaling) * turnMultiplier * m_currentSpeed * Time.fixedDeltaTime);

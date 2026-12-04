@@ -7,6 +7,8 @@ public class HaintsMirror : Item
     [Header("Haint's Mirror Attributes")]
     // Max Duration Lamp will Remain
     [SerializeField] private float duration = 10;
+    [SerializeField]
+    private GameObject _curseVFX;
 
     public override void Use(RacerState racer)
     {
@@ -31,8 +33,10 @@ public class HaintsMirror : Item
 
                 if (targetRacerState.Equals(racer)) { continue; }
                 
-                targetRacerState.ApplyDebuff(RacerState.Debuff.MIRRORED, duration, 0); // Multiplier Does Not Matter
-
+                if (targetRacerState.ApplyDebuff(RacerState.Debuff.MIRRORED, duration, 0))
+                {
+                    targetRacerState.ApplyVFX(_curseVFX, duration);
+                } // Multiplier Does Not Matter
             }
         }
     }

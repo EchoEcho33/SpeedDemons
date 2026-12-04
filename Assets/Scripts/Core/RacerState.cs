@@ -30,6 +30,8 @@ public class RacerState : MonoBehaviour
     private float _itemCooldown = 0.5f;
     private bool _onItemCooldown = false;
 
+    private Coroutine _vfxTimer;
+
     public enum Debuff
     {
         SPINOUT,
@@ -294,13 +296,13 @@ public class RacerState : MonoBehaviour
         _onItemCooldown = false;
     }
 
-    public void ApplyDebuff(Debuff debuff)
+    public bool ApplyDebuff(Debuff debuff)
     {
         if (activatedRF)
         {
             activatedRF = false;
             Destroy(currVFX);
-            return;
+            return false;
         }
 
         switch (debuff)
@@ -318,15 +320,17 @@ public class RacerState : MonoBehaviour
                 AbilityPointDrain(3);
                 break;
         }
+
+        return true;
     }
 
-    public void ApplyDebuff(Debuff debuff, float timer, float multiplier)
+    public bool ApplyDebuff(Debuff debuff, float timer, float multiplier)
     {
         if (activatedRF)
         {
             activatedRF = false;
             Destroy(currVFX);
-            return;
+            return false;
         }
 
         switch (debuff)
@@ -345,15 +349,17 @@ public class RacerState : MonoBehaviour
                 AbilityPointDrain(3);
                 break;
         }
+
+        return true;
     }
 
-    public void ApplyDebuff(Debuff debuff, int pointDrain)
+    public bool ApplyDebuff(Debuff debuff, int pointDrain)
     {
         if (activatedRF)
         {
             activatedRF = false;
             Destroy(currVFX);
-            return;
+            return false;
         }
 
         switch (debuff)
@@ -369,6 +375,8 @@ public class RacerState : MonoBehaviour
                 AbilityPointDrain(pointDrain);
                 break;
         }
+
+        return true;
     }
 
     private void AbilityPointDrain(int drainAmount)
@@ -463,6 +471,31 @@ public class RacerState : MonoBehaviour
 
     public void ApplyVFX(GameObject particleSys)
     {
+        if (_vfxTimer != null)
+        {
+            StopCoroutine(_vfxTimer);
+            _vfxTimer = null;
+        }
+
         currVFX = Instantiate(particleSys, RacerController.Drive.gameObject.transform);
+    }
+
+    public void ApplyVFX(GameObject particleSys, float duration)
+    {
+        if (_vfxTimer != null)
+        {
+            StopCoroutine(_vfxTimer);
+            _vfxTimer = null;
+        }
+
+        currVFX = Instantiate(particleSys, RacerController.Drive.gameObject.transform);
+        _vfxTimer = StartCoroutine(VFXTimer(duration));
+    }
+
+    private IEnumerator VFXTimer(float duration)
+    {
+        yield return new WaitForSeconds(duration);
+        Destroy(currVFX);
+        _vfxTimer = null;
     }
 }
