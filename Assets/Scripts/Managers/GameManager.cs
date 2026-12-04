@@ -50,7 +50,7 @@ public class GameManager : MonoBehaviour
     public GameState startingGameState = GameState.Lobby;
     
     // default to multiplayer
-    [SerializeField] public int numPlayers;
+    public int numPlayers;
     [SerializeField] public int aiRacers;
 
     public GameState GameState { get; private set; }
