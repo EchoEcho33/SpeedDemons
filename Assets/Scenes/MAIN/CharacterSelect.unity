@@ -796,8 +796,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 290, y: 286}
-  m_SizeDelta: {x: 400, y: 50}
+  m_AnchoredPosition: {x: 449.73636, y: 286.4641}
+  m_SizeDelta: {x: 719.4727, y: 50.9282}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &250525077
 MonoBehaviour:
@@ -1219,8 +1219,8 @@ MonoBehaviour:
   m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 1280, y: 720}
-  m_ScreenMatchMode: 1
+  m_ReferenceResolution: {x: 1600, y: 900}
+  m_ScreenMatchMode: 0
   m_MatchWidthOrHeight: 0
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
@@ -1578,7 +1578,7 @@ Transform:
   m_GameObject: {fileID: 528398564}
   serializedVersion: 2
   m_LocalRotation: {x: -0.030217046, y: -0.74028814, z: -0.018442227, w: 0.6713571}
-  m_LocalPosition: {x: -768.79, y: 199.88, z: 65.94}
+  m_LocalPosition: {x: -769.53, y: 199.93, z: 65.87}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2379,7 +2379,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -204, y: 103}
+  m_AnchoredPosition: {x: -129, y: 125}
   m_SizeDelta: {x: 130, y: 130}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1092629360
@@ -3838,15 +3838,15 @@ RectTransform:
   m_GameObject: {fileID: 1727819530}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: -1062.9688}
-  m_LocalScale: {x: 0.45000002, y: 0.45000002, z: 0.45000002}
+  m_LocalScale: {x: 0.44243768, y: 0.44243768, z: 0.44243768}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1223909216}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 83, y: 279}
-  m_SizeDelta: {x: 720, y: 720}
+  m_AnchoredPosition: {x: 83.409584, y: 252.5689}
+  m_SizeDelta: {x: 718.1484, y: 547.6316}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1727819532
 MonoBehaviour:

@@ -64,6 +64,8 @@ public class CursorBehavior : MonoBehaviour
                     if (selectedCharacter != null)
                     {
                         // only one device is ever paired to a cursor, so this is probably fine
+                        pressed.PopulateInfo();
+                        
                         InputDevice cursorDevice = this.GetComponent<PlayerInput>().user.pairedDevices[0];
 
                         RacerSelection choice = new RacerSelection();
