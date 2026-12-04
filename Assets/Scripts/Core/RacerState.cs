@@ -34,6 +34,7 @@ public class RacerState : MonoBehaviour
     {
         SPINOUT,
         SPEEDREDUCTION,
+        MIRRORED,
         ABILITYPOINTDRAIN
     }
 
@@ -310,6 +311,9 @@ public class RacerState : MonoBehaviour
             case Debuff.SPEEDREDUCTION:
                 DebuffSpeedReduction(2f, 0.8f);
                 break;
+            case Debuff.MIRRORED:
+                DebuffMirrored(10f);
+                break;
             case Debuff.ABILITYPOINTDRAIN:
                 AbilityPointDrain(3);
                 break;
@@ -333,6 +337,9 @@ public class RacerState : MonoBehaviour
                 break;
             case Debuff.SPEEDREDUCTION:
                 DebuffSpeedReduction(timer, multiplier);
+                break;
+            case Debuff.MIRRORED:
+                DebuffMirrored(timer);
                 break;
             case Debuff.ABILITYPOINTDRAIN:
                 AbilityPointDrain(3);
@@ -398,6 +405,20 @@ public class RacerState : MonoBehaviour
             multiplier = 0.8f;
 
         RacerController.Drive.ApplyMultiplier(timer, multiplier);
+    }
+
+    private void DebuffMirrored(float timer)
+    {
+        StartCoroutine(DebuffMirroredTimer(timer));
+    }
+
+    IEnumerator DebuffMirroredTimer(float timer)
+    {
+        RacerController.Mirrored = true;
+
+        yield return new WaitForSeconds(timer);
+
+        RacerController.Mirrored = false;
     }
 
     public void ApplyBuff(Buff buff)
