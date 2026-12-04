@@ -106,7 +106,7 @@ public class PlayerController : RacerController
         // Steering
         if (turn.IsPressed())
         {
-            Steering = turn.ReadValue<Vector2>().x;
+            Steering = (Mirrored ? -1 : 1) * turn.ReadValue<Vector2>().x;
             if (accelerate.IsPressed() && brake.IsPressed())
             {
                 Drive.Turn(Steering, 1.5f);
@@ -126,7 +126,7 @@ public class PlayerController : RacerController
         if (trick.IsPressed())
         {
             if (turn.IsPressed()) {
-                int dir = turn.ReadValue<Vector2>().x > 0 ? 1 : -1;
+                int dir = (Mirrored ? -1 : 1) * turn.ReadValue<Vector2>().x > 0 ? 1 : -1;
                 Drive.Trick(dir);
             }
             else
