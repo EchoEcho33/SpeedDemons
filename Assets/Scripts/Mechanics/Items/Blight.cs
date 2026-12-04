@@ -11,6 +11,6 @@ public class Blight : Item
         BlightGlob globScript = glob.GetComponent<BlightGlob>();
 
         globScript.SetPlayerInitializer(racer);
-        Instantiate(glob, playerPosition - drive.transform.forward * 4, Quaternion.identity);
+        Instantiate(glob, playerPosition - drive.transform.forward * 4 + new Vector3(0f, .5f, 0f), Quaternion.identity);
     }
 }

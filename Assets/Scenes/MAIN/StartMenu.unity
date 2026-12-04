@@ -270,7 +270,7 @@ PrefabInstance:
       objectReference: {fileID: 6641532586504146744, guid: aa1963f61ee54efb8aa2ba96458af93d, type: 3}
     - target: {fileID: 8810367436454611829, guid: eba1fc20ca2d1824b9308575863cda0d, type: 3}
       propertyPath: items.Array.size
-      value: 6
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8810367436454611829, guid: eba1fc20ca2d1824b9308575863cda0d, type: 3}
       propertyPath: karts.Array.size
@@ -280,6 +280,10 @@ PrefabInstance:
       propertyPath: startingGameState
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8810367436454611829, guid: eba1fc20ca2d1824b9308575863cda0d, type: 3}
+      propertyPath: 'items.Array.data[0]'
+      value: 
+      objectReference: {fileID: 5743669431271804490, guid: 518bd13b7c24e4831aa8e6d64cc41c0f, type: 3}
     - target: {fileID: 8810367436454611829, guid: eba1fc20ca2d1824b9308575863cda0d, type: 3}
       propertyPath: 'items.Array.data[2]'
       value: 

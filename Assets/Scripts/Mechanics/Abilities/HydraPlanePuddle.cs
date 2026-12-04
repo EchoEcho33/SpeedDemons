@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class HydraPlanePuddle : MonoBehaviour
+public class HydraPlanePuddle : Trap
 {
     [SerializeField]
     private float duration;
@@ -18,8 +18,10 @@ public class HydraPlanePuddle : MonoBehaviour
         gameObject.transform.localScale = new Vector3(puddleHeight, 0, puddleWidth); // Scales Object to Declared Width/Height
     }
     // Update is called once per frame
-    void Update()
+    public override void Update()
     {
+        base.Update();
+
         // Destroys Puddle After Duration
         duration -= Time.deltaTime;
         if (duration <= 0)
