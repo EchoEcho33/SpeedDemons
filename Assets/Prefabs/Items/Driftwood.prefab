@@ -49,4 +49,4 @@ MonoBehaviour:
   _icon: {fileID: 21300000, guid: c3fcb965f765a9c44b7206ff3b968752, type: 3}
   speed: 50
   distance: 50
-  driftwoodProjectile: {fileID: 4559633820259750459, guid: 0950bbca7527cfb4d917bccdd0484664, type: 3}
+  driftwoodProjectile: {fileID: 6471375919493525975, guid: 6fbb687614f03cf4d8a466b5e60eb39d, type: 3}
