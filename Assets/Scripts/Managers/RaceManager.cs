@@ -94,7 +94,7 @@ public class RaceManager : MonoBehaviour
             int startingGridSpot = GetStartingGridSpot(racerCount);
             
             // TODO: There is no multi character select right now, so all players get the same character. 
-            RacerSelection localRacerSelection = racerSelections[i];
+            RacerSelection localRacerSelection = GameManager.Instance.LocalRacerSelections[GameManager.Instance.JoinedInputDevices.Peek()];
             if (localRacerSelection.kart == null || localRacerSelection.character == null)
             {
                 Debug.LogError("Player" + i + "Character Selection not found.");
@@ -173,21 +173,14 @@ public class RaceManager : MonoBehaviour
         // moved it here to prevent race conditions. - Gianluca
         if (isPlayer)
         {
-            if (racerSelection.inputDevice != null)
+         
+            if (GameManager.Instance.JoinedInputDevices.Any())
             {
-                InputUser.PerformPairingWithDevice(racerSelection.inputDevice, kartObject.GetComponent<PlayerInput>().user);
-            }
-            else
-            {
-                // we dont have any input selected on a player kart. maps the next available input to this new racer
-                if (GameManager.Instance.JoinedInputDevices.Any())
-                {
-                    // ensures singleplayer works
-                    kartObject.GetComponent<PlayerInput>().user.UnpairDevices();
-                    InputDevice device = GameManager.Instance.JoinedInputDevices.Dequeue(); 
-                    kartObject.GetComponent<PlayerInput>().SwitchCurrentControlScheme(device is Gamepad ? "Gamepad" : "Keyboard");
-                    InputUser.PerformPairingWithDevice(device, kartObject.GetComponent<PlayerInput>().user);
-                }
+                // ensures singleplayer works
+                kartObject.GetComponent<PlayerInput>().user.UnpairDevices();
+                InputDevice device = GameManager.Instance.JoinedInputDevices.Dequeue(); 
+                kartObject.GetComponent<PlayerInput>().SwitchCurrentControlScheme(device is Gamepad ? "Gamepad" : "Keyboard");
+                InputUser.PerformPairingWithDevice(device, kartObject.GetComponent<PlayerInput>().user);
             }
             
             GameObject cameraObject = Instantiate(GameManager.Instance.cameraPrefab);

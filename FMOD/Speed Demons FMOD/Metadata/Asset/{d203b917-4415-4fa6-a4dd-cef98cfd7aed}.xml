@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="EncodableAsset" id="{d203b917-4415-4fa6-a4dd-cef98cfd7aed}">
+		<property name="assetPath">
+			<value>Voice Lines/Roux-ga-roux/</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{d66e118d-1d1a-47d2-9dec-40e7fc720e25}</destination>
+		</relationship>
+	</object>
+</objects>

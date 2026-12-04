@@ -44,10 +44,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 39c6ea011e4d2984ba4eb3ec83c47d7f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MothmanAbility
-  _moth: {fileID: 0}
-  _spawnDistanceThreshold: 10
-  _mothDistanceThreshold: 1
-  _mothSpeed: 2
-  _abilityPointReduction: 1
+  _moth: {fileID: 2346033476705963807, guid: 9a57d52bd3e625b4fa4be0c7a4954d1a, type: 3}
+  _nearDetector: {fileID: 2499226609411828677, guid: e1fa346c3c73f4347b0782bfdd488cc2, type: 3}
+  _spawnDistanceThreshold: 100
+  _mothDistanceThreshold: 3
+  _mothSpeed: 22
+  _abilityPointReduction: 4
   _speedReduction: 0.8
   _debuffDuration: 2
