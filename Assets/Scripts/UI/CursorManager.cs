@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.InputSystem.Users;
 using UnityEngine.UI;
 
 public class CursorManager : MonoBehaviour
@@ -20,6 +19,8 @@ public class CursorManager : MonoBehaviour
              
             
             GameObject cursorObject = Instantiate(cursorPrefab, canvas.transform.position, canvas.transform.rotation, canvas.transform);
+            CursorBehavior cursorBehavior = cursorObject.GetComponent<CursorBehavior>();
+            cursorBehavior.InputDevice = device;
             
             // making it random so they're diff colors
             Color randomColor = new Color(Random.Range(0F,1F), Random.Range(0, 1F), Random.Range(0, 1F));
@@ -27,10 +28,11 @@ public class CursorManager : MonoBehaviour
                 
             cursors.Add(cursorObject);
             
-            cursorObject.GetComponent<PlayerInput>().user.UnpairDevices();
-            cursorObject.GetComponent<PlayerInput>().SwitchCurrentControlScheme(device is Gamepad ? "Gamepad" : "Keyboard");
-            InputUser.PerformPairingWithDevice(device, cursorObject.GetComponent<PlayerInput>().user);
-            
+            PlayerInput playerInput = cursorObject.GetComponent<PlayerInput>();
+
+            string controlScheme = device is Gamepad ? "Gamepad" : "Keyboard";
+
+            playerInput.SwitchCurrentControlScheme(controlScheme, device);
             
         }
     }

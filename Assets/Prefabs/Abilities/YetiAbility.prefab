@@ -44,5 +44,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9eadc0eba12c3f44a10a4a9dabe5514, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::YetiAbility
+  abilityName: Deep Freeze
+  description: Summon a blizzard that freezes other racers and slows them down.
+  icon: {fileID: 0}
   _duration: 5
   _speedLossMultiplier: 0.75
