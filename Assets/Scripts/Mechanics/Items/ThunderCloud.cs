@@ -27,9 +27,8 @@ public class ThunderCloud : MonoBehaviour
 
     IEnumerator lightningBolt(float delay)
     {
-        //animator.SetBool("CloudCharge", true);
         yield return new WaitForSeconds(delay);
-        //animator.SetBool("Bolt", true);
+        animator.SetBool("Bolt", true);
         targetRacerState.ApplyDebuff(RacerState.Debuff.SPINOUT);
         yield return new WaitForSeconds(2);
         Destroy(this.gameObject);
