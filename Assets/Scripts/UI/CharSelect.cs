@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using UnityEngine.InputSystem;
 
 public class CharSelect : MonoBehaviour
 {
@@ -27,6 +28,8 @@ public class CharSelect : MonoBehaviour
     [SerializeField]
     private Image dragRating;
 
+    private GameObject[] selectCursors; 
+
     private bool _singlePlayer = false;
     void Start()
     {
@@ -48,6 +51,8 @@ public class CharSelect : MonoBehaviour
                 (this, GameManager.Instance.characters[i], abilityName, abilityDesc, abilityIcon, kartText, modelLocation, speedRating, accelRating, brakeRating, dragRating);
             Debug.Log(buttons[i] + " has character " + GameManager.Instance.characters[i].name);
         }
+
+        
 
     }
 

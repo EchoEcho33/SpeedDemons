@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class YetiAbility : Ability
@@ -19,6 +20,16 @@ public class YetiAbility : Ability
             if (!racer.Equals(state))
                 racer.ApplyDebuff(RacerState.Debuff.SPEEDREDUCTION, _duration, _speedLossMultiplier);
         }
+    }
+    
+    public String getAbilityName()
+    {
+        return abilityName;
+    }
+    
+    public String getDescription()
+    {
+        return description;
     }
 
 }
