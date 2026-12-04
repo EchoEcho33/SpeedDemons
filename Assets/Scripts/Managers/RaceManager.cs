@@ -54,9 +54,10 @@ public class RaceManager : MonoBehaviour
             Destroy(gameObject);
             return;
         }
-        
 
         Instance = this;
+        
+        if (!GameManager.Instance) return;
         GameManager.Instance.SetGameState(GameState.WaitingToStart);
         StoreCheckpoints();
     }
