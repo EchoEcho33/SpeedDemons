@@ -11,8 +11,8 @@ GameObject:
   - component: {fileID: 2961590101313235698}
   - component: {fileID: 8881826911992389522}
   - component: {fileID: 5942571378900109645}
-  - component: {fileID: -2891691484253201803}
   - component: {fileID: 7009033990444236263}
+  - component: {fileID: 3445964802897156081}
   m_Layer: 6
   m_Name: NightcrawlerKart
   m_TagString: Untagged
@@ -96,27 +96,6 @@ MonoBehaviour:
   OverrideAttenuation: 0
   OverrideMinDistance: 1
   OverrideMaxDistance: 20
---- !u!65 &-2891691484253201803
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 989831737981309375}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 256
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 5.2198486, y: 1.7760761, z: 6.764208}
-  m_Center: {x: 0, y: 0.38803804, z: 0}
 --- !u!114 &7009033990444236263
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -147,6 +126,27 @@ MonoBehaviour:
   m_DefaultActionMap: Driving
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
+--- !u!135 &3445964802897156081
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 989831737981309375}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 2
+  m_Center: {x: 0, y: 1.5, z: 0}
 --- !u!1 &6059294992840102846
 GameObject:
   m_ObjectHideFlags: 0
