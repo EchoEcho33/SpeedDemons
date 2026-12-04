@@ -6,8 +6,9 @@ using UnityEngine.InputSystem.Users;
 public class CursorManager : MonoBehaviour
 {
     [SerializeField] private GameObject cursorPrefab;
-    private List<GameObject> cursors;
-    
+    [SerializeField] private GameObject canvas; 
+    public List<GameObject> cursors { get; private set; }
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -15,8 +16,8 @@ public class CursorManager : MonoBehaviour
         foreach (InputDevice device in GameManager.Instance.JoinedInputDevices)
         {
             //TODO: figure out default spawn location
-            //TODO: super big; disconnect controllers from their users! ensure that nothing is queued so we dont get errors later
-            GameObject cursorObject = Instantiate(cursorPrefab); 
+            
+            GameObject cursorObject = Instantiate(cursorPrefab, canvas.transform.position, canvas.transform.rotation, canvas.transform); 
             cursors.Add(cursorObject);
             
             cursorObject.GetComponent<PlayerInput>().user.UnpairDevices();

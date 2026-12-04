@@ -1,19 +1,30 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class StartRace : MonoBehaviour
 {
     [SerializeField]
     CharSelect UIController;
+    
+    [SerializeField] private CursorManager cursorManager;
 
     public void begin()
     {
-        // this variable is currently unused.
-        // When multiplayer and other characters are implemented, convert racerSelection to a list and pass it into gamecontroller
-        RacerSelection racer = UIController.racerSelection;
         
-        if (UIController.IsSingleplayer())
-            GameManager.Instance.SelectCharactersAndKarts(racer);
+        foreach (GameObject cursor in cursorManager.cursors)
+        {
+            if (!cursor.GetComponent<CursorBehavior>().objectSelected)
+            {
+                return; 
+            } 
+        }
+
+        foreach (GameObject cursor in cursorManager.cursors)
+        {
+            cursor.GetComponent<PlayerInput>().user.UnpairDevices();
+        }
         
-        GameManager.Instance.LoadScene("Scenes/MAIN/MainRace");
+        GameManager.Instance.LoadScene("Scenes/MAIN/MainRace");    
+        
     }
 }

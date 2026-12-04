@@ -29,14 +29,14 @@ RectTransform:
   m_GameObject: {fileID: 8951288257012148199}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 3, y: 3, z: 3}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 818, y: 461}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 25, y: 25}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4279894140483526431
@@ -146,7 +146,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 5546815013801367035}
         m_TargetAssemblyTypeName: CursorBehavior, Assembly-CSharp
-        m_MethodName: OnSelectButton
+        m_MethodName: OnCursorMove
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -158,6 +158,10 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: d3027275-e4ea-4f93-b629-5ccd44198f53
     m_ActionName: 'CharSelect/Move[/Keyboard/w,/Keyboard/a,/Keyboard/s,/Keyboard/d,/Mouse/delta/up,/Mouse/delta/down,/Mouse/delta/left,/Mouse/delta/right]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 47b61e96-d553-4a38-b4f2-9112bef043eb
+    m_ActionName: 'CharSelect/Start[/Gamepad/start,/Keyboard/enter]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: Gamepad
   m_DefaultActionMap: CharSelect
@@ -175,6 +179,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26135e1742d28a2bcb424b17223c924c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CursorBehavior
-  cursorSpeed: 10
+  cursorSpeed: 1000
   objectSelected: 0
   playerSelection: {fileID: 0}

@@ -11,7 +11,6 @@ public class CursorBehavior : MonoBehaviour
 
     private float screenEdgeThreshold = .02f;
     public bool objectSelected = false;
-    public bool readiedUp = false;
     public GameObject playerSelection;
 
     public static EventHandler DoneSelectingEvent;
@@ -42,45 +41,35 @@ public class CursorBehavior : MonoBehaviour
 
     public void OnSelectButton (InputAction.CallbackContext context)
     {
+        print("sent selection");
         if (context.phase == InputActionPhase.Started)
         {
-            // Debug.DrawRay(transform.position, Vector3.forward, Color.red, 50f);
+            
 
             RaycastHit target;
-
-            if(Physics.Raycast(transform.position, Vector3.forward, out target, 1000f, LayerMask.GetMask("SelectableUI")))
+            
+            if(Physics.Raycast(transform.position, Vector3.back, out target, 1000f, LayerMask.GetMask("SelectableUI")))
             {
                 if (!objectSelected)
                 {
                     objectSelected = true;
                     playerSelection = target.transform.gameObject;
+                    Character selectedCharacter = playerSelection.GetComponent<CharButton>().targetCharacter;  
+                    // only one device is ever paired to a cursor, so this is probably fine
+                    InputDevice cursorDevice = gameObject.GetComponent<PlayerInput>().user.pairedDevices[0];
+                    
+                    RacerSelection choice = new RacerSelection();
+                    choice.character = selectedCharacter;
+                    choice.kart = selectedCharacter.getDefaultKart();
+                    
+                    GameManager.Instance.LocalRacerSelections.Add(cursorDevice, choice);
                     return;
                 }
             }
 
-            if (objectSelected)
-            {
-                objectSelected = false;
-                playerSelection = null;
-            }
-        }
-    }
+            print(target.transform.gameObject);
 
-
-// DELETE THIS WE DONT NEED IT
-    public void OnStartButton(InputAction.CallbackContext context)
-    {
-        if (context.phase == InputActionPhase.Started)
-        {
-            if (GameManager.Instance.LocalRacerSelections.Count >= GameManager.Instance.JoinedInputDevices.Count)
-            {
-                // TODO: get the startrace function here
-            }
-            else
-            {
-                // get rid of everything bcz it wasn't valid
-                GameManager.Instance.LocalRacerSelections.Clear();
-            }
+            //what?
         }
     }
 

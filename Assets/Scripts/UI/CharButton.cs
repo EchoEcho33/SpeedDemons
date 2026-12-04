@@ -7,7 +7,7 @@ public class CharButton : Button
 {
 
     private CharSelect UIController; 
-    private Character targetCharacter;
+    public Character targetCharacter { get; private set; }
     private TextMeshProUGUI abilityNameBox, abilityDescBox, kartStatsBox;
     private Image abilityIconBox, speedRating, accelRating, brakeRating, dragRating;
     private GameObject modelLocation;
