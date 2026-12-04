@@ -12,6 +12,9 @@ public abstract class RacerController : MonoBehaviour
 
     public bool SpinOut = false;
     public float SpinOutDuration = 0;
+
+    // Mirrored Debuff
+    public bool Mirrored = false;
     
     // just cancels the spinout check - gianluca
     public bool invulnerable = false;
