@@ -50,7 +50,7 @@ public class GameManager : MonoBehaviour
     public GameState startingGameState = GameState.Lobby;
     
     // default to multiplayer
-    [SerializeField] public int numPlayers;
+    public int numPlayers;
     [SerializeField] public int aiRacers;
 
     public GameState GameState { get; private set; }
@@ -80,7 +80,9 @@ public class GameManager : MonoBehaviour
     public string ScenePath {get; private set;}
     // for cinemachine brain channel setup
     [HideInInspector]
-    public int currentCameraChannel = 1; 
+    public int currentCameraChannel = 1;
+    
+    public List<RacerState> finishedRacerStates = new();
     
     private void Awake()
     {
@@ -202,7 +204,7 @@ public class GameManager : MonoBehaviour
 
     private void HandleGameStateSetFinishedMatch()
     {
-        SceneManager.LoadSceneAsync("Scenes/Main/StartMenu");
+        SceneManager.LoadSceneAsync("Scenes/MAIN/StartMenu");
         SetGameState(GameState.MainMenu);
     }
     
@@ -258,19 +260,6 @@ public class GameManager : MonoBehaviour
 
         // Something went horribly wrong, just choose anything
         return items[Random.Range(0, items.Count)];
-    }
-
-    // Singleplayer case
-    public void SelectCharactersAndKarts(RacerSelection player1)
-    {
-        Player1 = player1;
-    }
-
-    // Multiplayer case
-    public void SelectCharactersAndKarts(RacerSelection player1, RacerSelection player2)
-    {
-        Player1 = player1;
-        Player2 = player2;
     }
     
     // cleanup func for all the new variables

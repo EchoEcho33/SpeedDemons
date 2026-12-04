@@ -20,13 +20,15 @@ public class StartRace : MonoBehaviour
             } 
         }
 
-        /*
+        
         foreach (GameObject cursor in cursorManager.cursors)
         {
-            cursor.GetComponent<PlayerInput>().user.UnpairDevices();
-        }*/
+            Destroy(cursor);
+        }
+
+        Destroy(cursorManager.gameObject);
         
-        GameManager.Instance.LoadScene("Scenes/MAIN/MainRace");    
+        GameManager.Instance.LoadScene("Scenes/MAIN/MainRace");
         
     }
 }
