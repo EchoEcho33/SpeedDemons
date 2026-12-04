@@ -113,6 +113,13 @@ MonoBehaviour:
       Data3: -1936969290
       Data4: -1008638776
     Path: event:/Music/MainGameMusic
+  <mainMenuMusic>k__BackingField:
+    Guid:
+      Data1: 223393117
+      Data2: 1198624152
+      Data3: 1126322328
+      Data4: 1127669778
+    Path: event:/Music/MainMenuMusic
   <voiceLines>k__BackingField:
   - Guid:
       Data1: -1533514540

@@ -20,6 +20,8 @@ public class AudioEvents : MonoBehaviour
     [field: Header("Music")]
     [field: SerializeField] public EventReference characterSelectMusic {get; private set;}
     [field: SerializeField] public EventReference mainGameMusic {get; private set;}
+    [field: SerializeField] public EventReference mainMenuMusic {get; private set;}
+    [field: SerializeField] public EventReference controllerConfigMusic {get; private set;}
     [field: Header("Voice Lines")]
     [field: SerializeField] public List<EventReference> voiceLines {get; private set;}
     [field: SerializeField] public List<EventReference> RouxVoiceLines {get; private set;}
