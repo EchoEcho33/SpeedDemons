@@ -120,6 +120,13 @@ MonoBehaviour:
       Data3: 1126322328
       Data4: 1127669778
     Path: event:/Music/MainMenuMusic
+  <controllerConfigMusic>k__BackingField:
+    Guid:
+      Data1: 938299861
+      Data2: 1193993481
+      Data3: -1708035445
+      Data4: -1079801198
+    Path: event:/Music/ControllerConfig
   <voiceLines>k__BackingField:
   - Guid:
       Data1: -1533514540
@@ -289,6 +296,48 @@ MonoBehaviour:
       Data3: 1706175873
       Data4: 145258255
     Path: event:/Voice Lines/Mothman/MothmanSounds
+  - Guid:
+      Data1: 914537781
+      Data2: 1297077317
+      Data3: 527889826
+      Data4: -1525972014
+    Path: event:/Voice Lines/Nightcrawler/NightPassing
+  - Guid:
+      Data1: 635324917
+      Data2: 1297302600
+      Data3: 874218430
+      Data4: -224894567
+    Path: event:/Voice Lines/Nightcrawler/NightGettingPassed
+  - Guid:
+      Data1: 587628846
+      Data2: 1083174172
+      Data3: -1700881278
+      Data4: -410251903
+    Path: event:/Voice Lines/Nightcrawler/NightHittingYou
+  - Guid:
+      Data1: -56153944
+      Data2: 1256317378
+      Data3: -340720966
+      Data4: -1786949965
+    Path: event:/Voice Lines/Nightcrawler/NightGettingHit
+  - Guid:
+      Data1: 1373711137
+      Data2: 1136722060
+      Data3: -1066142319
+      Data4: 478973194
+    Path: event:/Voice Lines/Nightcrawler/NightUlt
+  - Guid:
+      Data1: -28878811
+      Data2: 1213170421
+      Data3: -1988174704
+      Data4: -554139196
+    Path: event:/Voice Lines/Nightcrawler/NightWin
+  - Guid:
+      Data1: -1957051862
+      Data2: 1121112940
+      Data3: -752787036
+      Data4: 1912961903
+    Path: event:/Voice Lines/Nightcrawler/NightSounds
   <RouxVoiceLines>k__BackingField:
   - Guid:
       Data1: -1327333482
