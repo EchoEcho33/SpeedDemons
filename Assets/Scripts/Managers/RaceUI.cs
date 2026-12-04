@@ -62,6 +62,7 @@ public class RaceUI : MonoBehaviour
     {
         _primaryItemIcon.enabled = false;
         _secondaryItemIcon.enabled = false;
+        _playerLaps.text = "1 / " + RaceManager.Instance.maxLaps;
         
         viewport.gameObject.SetActive(false);
 
