@@ -19,8 +19,9 @@ public class GameManager : MonoBehaviour
 
     public List<InputDevice> InputsInUse { get; private set; }
     public Queue<InputDevice> JoinedInputDevices;
-
-    // TODO: change this to a global ui that is separate from all players. each player will have their own ui instead
+    
+    public Dictionary<InputDevice, RacerSelection> LocalRacerSelections { get; private set; }
+    
     public GlobalRaceUI UIManager { get; private set;}
     
     // player ui will be instantiated as a child of this for organization purposes
@@ -90,6 +91,8 @@ public class GameManager : MonoBehaviour
         
         InputsInUse = new List<InputDevice>();
         JoinedInputDevices = new Queue<InputDevice>();
+        LocalRacerSelections = new();
+
     }
 
     private void Start()

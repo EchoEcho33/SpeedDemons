@@ -6,8 +6,12 @@ using UnityEngine.InputSystem;
 public class CharButton : Button
 {
 
-    private CharSelect UIController; 
-    private Character targetCharacter;
+    private CharSelect UIController;
+
+    [SerializeField]
+    private CursorManager cursorManager;  
+    
+    public Character targetCharacter { get; private set; }
     private TextMeshProUGUI abilityNameBox, abilityDescBox, kartStatsBox;
     private Image abilityIconBox, speedRating, accelRating, brakeRating, dragRating;
     private GameObject modelLocation;
@@ -33,6 +37,7 @@ public class CharButton : Button
 
     public void PopulateInfo()
     {
+        this.Select();
         Debug.Log("button: " + gameObject.name);
         Debug.Log("targetCharacter: " + targetCharacter);
         Debug.Log("abilityNameBox: " + abilityNameBox);
@@ -51,7 +56,7 @@ public class CharButton : Button
         }
         // kart stats
         Kart kart = targetCharacter.getDefaultKart();
-        kartStatsBox.text = kart.name;
+        kartStatsBox.text = targetCharacter.name + " | " + kart.name;
         speedRating.fillAmount = Mathf.Clamp01(kart._maxSpeed / 50f);
         accelRating.fillAmount = Mathf.Clamp01(kart._maxAcceleration / 20f);
         brakeRating.fillAmount = Mathf.Clamp01(kart._brakeStrength / 15f);
@@ -96,4 +101,5 @@ public class CharButton : Button
         character.characterObject = characterObject;
         kart.kartObject = kartObject;
     }
+    
 }

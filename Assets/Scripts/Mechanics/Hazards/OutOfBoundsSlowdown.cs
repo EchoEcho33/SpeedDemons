@@ -3,19 +3,24 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.ProBuilder.Shapes;
 
-[RequireComponent(typeof(SphereCollider))]
+[RequireComponent(typeof(Collider))]
 public class OutOfBoundsSlowdown : MonoBehaviour
 {
-    private SphereCollider sphereCollider;
+    private Collider collide;
     private bool inCollider;
 
     private void OnDrawGizmos()
     {
-        if (sphereCollider == null)
-            sphereCollider = gameObject.GetComponent<SphereCollider>();
+        if (collide == null)
+            collide = gameObject.GetComponent<SphereCollider>();
+        
+        if (collide is SphereCollider)
+        {
+            SphereCollider sphere = collide as SphereCollider;
+            Gizmos.color = Color.azure;
+            Gizmos.DrawWireSphere(gameObject.transform.position, sphere.radius);
+        }
 
-        Gizmos.color = Color.azure;
-        Gizmos.DrawWireSphere(gameObject.transform.position, sphereCollider.radius);
     }
 
     public void OnTriggerEnter(Collider other)

@@ -6,11 +6,11 @@ public class SceneLoader : MonoBehaviour
 {
     void Start()
     {
-        StartCoroutine(LoadingSceenDelay(0.5f));
+        StartCoroutine(LoadingScreenDelay(0.1f));
     }
 
     // IT'S TOO FAST
-    private IEnumerator LoadingSceenDelay(float delay)
+    private IEnumerator LoadingScreenDelay(float delay)
     {
         yield return new WaitForSeconds(delay);
         SceneManager.LoadSceneAsync(GameManager.Instance.ScenePath);
