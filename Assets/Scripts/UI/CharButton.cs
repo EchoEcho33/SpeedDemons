@@ -40,10 +40,11 @@ public class CharButton : Button
         this.Select();
         Debug.Log("button: " + gameObject.name);
         Debug.Log("targetCharacter: " + targetCharacter);
-        Debug.Log("Ability Name: " + targetCharacter.getAbility().getAbilityName());
-        Debug.Log("Ability Desc: " + targetCharacter.getAbility().getDescription());
+        
         if (targetCharacter.getAbility() != null)
         {
+            Debug.Log("Ability Name: " + targetCharacter.getAbility().getAbilityName());
+            Debug.Log("Ability Desc: " + targetCharacter.getAbility().getDescription());
             abilityNameBox.text = targetCharacter.getAbility().getAbilityName();
             abilityDescBox.text = targetCharacter.getAbility().getDescription();
             // abilityIconBox.sprite = targetCharacter.getAbility().getIcon();
