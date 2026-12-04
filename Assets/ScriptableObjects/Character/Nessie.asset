@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Nessie
   m_EditorClassIdentifier: Assembly-CSharp::Character
   characterType: 2
-  defaultKart: {fileID: 11400000, guid: 9e9e1000ebc27adecb68562b271a3318, type: 2}
+  defaultKart: {fileID: 11400000, guid: caf55d4ba7261f347a412a11eefaf243, type: 2}
   ability: {fileID: 410335495330126051, guid: 20df721cb1272584c8feb62773aaa876, type: 3}
   characterPrefab: {fileID: 5923143457233752100, guid: df6b45d1f4279844aae92464ac8f9d08, type: 3}
   PolaroidBG: {fileID: 21300000, guid: 39840a8f283a6b048b5b3c420ddd78d4, type: 3}
