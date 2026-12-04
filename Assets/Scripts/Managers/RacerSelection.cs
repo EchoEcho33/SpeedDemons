@@ -1,6 +1,4 @@
-﻿using UnityEngine.InputSystem;
-
-[System.Serializable]
+﻿[System.Serializable]
 public struct RacerSelection
 {
     public Character character;
