@@ -180,8 +180,7 @@ public class GameManager : MonoBehaviour
 
     private void HandleGameStateSetFinishedMatch()
     {
-        SceneManager.LoadSceneAsync("Scenes/MAIN/StartMenu");
-        SetGameState(GameState.MainMenu);
+        SceneManager.LoadSceneAsync("Scenes/MAIN/Victory");
     }
     
     private void InitializeManagers()
