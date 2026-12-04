@@ -142,7 +142,6 @@ public class RacerState : MonoBehaviour
     {
         OnReachedCheckpoint?.Invoke(checkpoint);
         currCheckpoint = checkpoint.CheckpointID;
-        
         if (isPlayer)
             UpdateBar(2);   
 
@@ -155,6 +154,7 @@ public class RacerState : MonoBehaviour
             if (currLap > RaceManager.Instance.maxLaps)
             {
                 hasFinishedRace = true;
+                RaceManager.Instance.FinishRace(this);
             }
             
             //applies from all racers, change after getting Driver to connect with certain racerStates
