@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{06ea48b7-a03f-4321-a405-b647a9740286}">
+		<property name="assetPath">
+			<value>Voice Lines/Mothman/13.wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>48</value>
+		</property>
+		<property name="channelCount">
+			<value>1</value>
+		</property>
+		<property name="length">
+			<value>1.5861458333333334</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{d66e118d-1d1a-47d2-9dec-40e7fc720e25}</destination>
+		</relationship>
+	</object>
+</objects>

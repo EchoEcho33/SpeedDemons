@@ -2,7 +2,6 @@ using UnityEngine;
 
 public class MothmanChild : MonoBehaviour
 {
-    private GameObject _target;
     private float _distanceThreshold;
     private float _speed;
     private float _debuffDuration;
@@ -11,15 +10,27 @@ public class MothmanChild : MonoBehaviour
     private RacerState _racerState;
 
     public void Update()
-    {
-        transform.position = Vector3.MoveTowards(transform.position, _target.transform.position, _speed);
+    {  
+        Vector3 target = _racerState.RacerController.Drive.gameObject.transform.position + new Vector3(0, 1.5f, 0);
+        transform.position = Vector3.MoveTowards(transform.position, target, _speed * Time.deltaTime);
+        transform.LookAt(target);
 
-        if ((transform.position - _target.transform.position).magnitude < _distanceThreshold)
+        if ((transform.position - target).magnitude < _distanceThreshold)
         {
             _racerState.ApplyDebuff(RacerState.Debuff.SPEEDREDUCTION, _debuffDuration, _speedDebuff);
             _racerState.ApplyDebuff(RacerState.Debuff.ABILITYPOINTDRAIN, _pointDrain);
             //TODO: PLAY VFX
             Destroy(gameObject);
         }
+    }
+
+    public void Instantiate(RacerState racerState, float distanceThreshold, float speed, float debuffDuration, float speedDebuff, int pointDrain)
+    {
+        _racerState = racerState;
+        _distanceThreshold = distanceThreshold;
+        _speed = speed;
+        _debuffDuration = debuffDuration;
+        _speedDebuff = speedDebuff;
+        _pointDrain = pointDrain;
     }
 }
