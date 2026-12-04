@@ -29,6 +29,7 @@ public class Drive : MonoBehaviour
     public LayerMask ground;
     public int mode { get; private set; }
     private Animator animator;
+    private GameObject _dust;
 
     public void AssignController(RacerController newRacerController)
     {
@@ -45,6 +46,12 @@ public class Drive : MonoBehaviour
         kartSphereCollider = kart.kartPrefab.GetComponent<SphereCollider>();
         ground = LayerMask.GetMask("GroundLayer");
         animator = character.characterObject.GetComponent<Animator>();
+
+        _dust = transform.Find("DustVFX").gameObject;
+        if (_dust == null)
+        {
+            Debug.LogError("Could not find kart dust.");
+        }
     }
 
     public void Accelerate(float amplitude)
@@ -217,12 +224,17 @@ public class Drive : MonoBehaviour
                 float radius = sb.localScale.x;
                 groundCheck = new Ray(sb.position + transform.up * radius, down);
                 isGrounded = Physics.Raycast(groundCheck, out groundHitInfo, 2 * radius, ground);
+                _dust.SetActive(false);
                 break;
             
             default:
                 Vector3 centerPos = transform.TransformPoint(kartSphereCollider.center);
                 groundCheck = new Ray(centerPos, down);
                 isGrounded = Physics.Raycast(groundCheck, out groundHitInfo, kartSphereCollider.radius * 2, ground);
+                if (isGrounded)
+                    _dust.SetActive(true);
+                else
+                    _dust.SetActive(false);
                 break;
         }
     }
