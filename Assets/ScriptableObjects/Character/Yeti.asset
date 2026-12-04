@@ -20,6 +20,7 @@ MonoBehaviour:
   CharacterPortrait: {fileID: 21300000, guid: 36630032d920608448f8480d33cbd7fb, type: 3}
   characterObject: {fileID: 0}
   abilityCharge: 20
+  voiceLineName: 1
   VoiceLines:
     passing:
       text: Shoulda' seen that comin'.

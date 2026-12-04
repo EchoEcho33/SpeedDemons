@@ -11,6 +11,15 @@ public enum ECharacterType
     Nightcrawler
 }
 
+public enum VoiceLineOrder
+{
+    NessieVoice = 0,
+    YetiVoice = 1,
+    JackalopeVoice = 2,
+    MothmanVoice = 3,
+    NightcrawlerVoice = 4
+}
+
 [CreateAssetMenu(fileName = "Character", menuName = "Scriptable Objects/Character")]
 public class Character : ScriptableObject
 {
@@ -39,6 +48,9 @@ public class Character : ScriptableObject
 
     [SerializeField]
     public int abilityCharge = 20;
+
+    [SerializeField]
+    public VoiceLineOrder voiceLineName;
 
 
     [Serializable]
