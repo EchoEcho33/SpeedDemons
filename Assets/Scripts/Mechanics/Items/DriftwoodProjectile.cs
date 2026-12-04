@@ -54,6 +54,7 @@ public class DriftwoodProjectile : MonoBehaviour
             if (targetRacerState != null)
             {
                 targetRacerState.ApplyDebuff(RacerState.Debuff.SPINOUT);
+                Destroy(this.gameObject);
             }
         }
     }
