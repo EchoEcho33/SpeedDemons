@@ -444,4 +444,21 @@ public class RacerState : MonoBehaviour
     {
         currVFX = Instantiate(particleSys, RacerController.Drive.gameObject.transform);
     }
+
+
+    /**
+    * Helper Function to do a manual Rabbit's Foot Check.
+    * 
+    * @returns true if Rabbit Foot was triggered
+    */
+    public bool RabbitFootCheck()
+    {
+        if (activatedRF)
+        {
+            activatedRF = false;
+            Destroy(currVFX);
+            return true;
+        }
+        return false;
+    }
 }

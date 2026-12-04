@@ -37,6 +37,8 @@ public class Lamp : Item
                 // Do Not Apply Lamp to User 
                 if (targetRacerState.Equals(racer)) { continue; }
 
+                if (targetRacerState.RabbitFootCheck()) { continue; }
+
                 // Creates Lamp Object Slightly in front of Player
                 GameObject lamp = Instantiate(lampPrefab, player.transform.position + 3 * player.transform.forward, player.transform.rotation);
 
