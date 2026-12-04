@@ -15,6 +15,8 @@ public class CursorBehavior : MonoBehaviour
     private float screenEdgeThreshold = .02f;
     public bool objectSelected = false;
     public GameObject playerSelection;
+    
+    public InputDevice InputDevice { get; set; }
 
     public static EventHandler DoneSelectingEvent;
 
@@ -47,9 +49,18 @@ public class CursorBehavior : MonoBehaviour
     {
             print("sent ray");
             Vector2 cursorPosition = this.transform.position;
-            PointerEventData pointerData = new PointerEventData(EventSystem.current){ position = cursorPosition };
+            
             List<RaycastResult> results = new();
-            EventSystem.current.RaycastAll(pointerData, results);
+            if (EventSystem.current)
+            {
+                PointerEventData pointerData = new PointerEventData(EventSystem.current){ position = cursorPosition };
+                EventSystem.current.RaycastAll(pointerData, results);    
+            }
+            else
+            {
+                return;
+            }
+            
 
             
 
@@ -66,7 +77,13 @@ public class CursorBehavior : MonoBehaviour
                         // only one device is ever paired to a cursor, so this is probably fine
                         pressed.PopulateInfo();
                         
-                        InputDevice cursorDevice = this.GetComponent<PlayerInput>().user.pairedDevices[0];
+                        InputDevice cursorDevice = InputDevice;
+
+                        if (cursorDevice == null)
+                        {
+                            Debug.LogError("no device on cursor.");
+                            return;
+                        }
 
                         RacerSelection choice = new RacerSelection();
                         choice.character = selectedCharacter;

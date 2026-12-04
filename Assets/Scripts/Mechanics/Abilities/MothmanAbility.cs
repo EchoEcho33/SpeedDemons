@@ -44,4 +44,14 @@ public class MothmanAbility : Ability
 
         return;
     }
+    
+    public override string getAbilityName()
+    {
+        return "Go, My Children!"; 
+    }
+
+    public override string getDescription()
+    {
+        return "Summon a mini mothman that reduces other racer's speeds and drains their ability bar!";
+    }
 }
