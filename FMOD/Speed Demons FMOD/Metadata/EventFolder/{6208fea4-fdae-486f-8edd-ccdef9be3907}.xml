@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="EventFolder" id="{6208fea4-fdae-486f-8edd-ccdef9be3907}">
+		<property name="name">
+			<value>Voice Lines</value>
+		</property>
+		<relationship name="folder">
+			<destination>{bd435082-5cba-4713-9029-20cb7d86da3f}</destination>
+		</relationship>
+	</object>
+</objects>

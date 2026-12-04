@@ -19,12 +19,12 @@ public class DialogueManager : MonoBehaviour
 
     public enum VoiceLineType
     {
-        PASSING,
-        GETTINGPASSED,
-        HITTING,
-        GETTINGHIT,
-        ULT,
-        WINNING
+        PASSING = 0,
+        GETTINGPASSED = 1,
+        HITTING = 2,
+        GETTINGHIT = 3,
+        ULT = 4,
+        WINNING = 5
     }
 
     private void Awake()
@@ -90,6 +90,11 @@ public class DialogueManager : MonoBehaviour
 
             // Play voiceline logic and HIDE dialogue box a few seconds after the voiceline is over
             // For Sean to implement hehe
+            if(character.voiceLineName != VoiceLineOrder.NightcrawlerVoice)
+            {
+                Debug.Log(((int)character.voiceLineName - 1) * 8 + ((int)voiceLineType - 1));
+                AudioManager.instance.PlayOneShot(AudioEvents.instance.voiceLines[((int)character.voiceLineName) * 7 + ((int)voiceLineType)], transform.position);    
+            }
 
             // TODO: Set the seconds to a few seconds longer than the voiceline
             StartCoroutine(DialogueBoxHide(5.0f));

@@ -20,6 +20,7 @@ MonoBehaviour:
   CharacterPortrait: {fileID: 21300000, guid: 4c4c7c27ab1c09b49ad6412ba99161f1, type: 3}
   characterObject: {fileID: 0}
   abilityCharge: 20
+  voiceLineName: 4
   VoiceLines:
     passing:
       text: '!!#U&!!'
