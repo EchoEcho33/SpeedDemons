@@ -6,7 +6,11 @@ using UnityEngine.InputSystem;
 public class CharButton : Button
 {
 
-    private CharSelect UIController; 
+    private CharSelect UIController;
+
+    [SerializeField]
+    private CursorManager cursorManager;  
+    
     public Character targetCharacter { get; private set; }
     private TextMeshProUGUI abilityNameBox, abilityDescBox, kartStatsBox;
     private Image abilityIconBox, speedRating, accelRating, brakeRating, dragRating;
@@ -96,4 +100,5 @@ public class CharButton : Button
         character.characterObject = characterObject;
         kart.kartObject = kartObject;
     }
+    
 }

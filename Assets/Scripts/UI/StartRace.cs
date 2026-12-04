@@ -15,14 +15,16 @@ public class StartRace : MonoBehaviour
         {
             if (!cursor.GetComponent<CursorBehavior>().objectSelected)
             {
+                print("missing character selections");
                 return; 
             } 
         }
 
+        /*
         foreach (GameObject cursor in cursorManager.cursors)
         {
             cursor.GetComponent<PlayerInput>().user.UnpairDevices();
-        }
+        }*/
         
         GameManager.Instance.LoadScene("Scenes/MAIN/MainRace");    
         

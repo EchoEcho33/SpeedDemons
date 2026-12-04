@@ -179,6 +179,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26135e1742d28a2bcb424b17223c924c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CursorBehavior
-  cursorSpeed: 1000
+  cursorSpeed: 5000
   objectSelected: 0
   playerSelection: {fileID: 0}

@@ -91,7 +91,8 @@ public class GameManager : MonoBehaviour
         
         InputsInUse = new List<InputDevice>();
         JoinedInputDevices = new Queue<InputDevice>();
-        
+        LocalRacerSelections = new();
+
     }
 
     private void Start()

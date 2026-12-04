@@ -1,6 +1,9 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class CursorBehavior : MonoBehaviour
 {
@@ -18,12 +21,13 @@ public class CursorBehavior : MonoBehaviour
     void Update()
     {
         // Don't allow the cursor past the edge of the screen!
-        var viewportPosition = Camera.main.WorldToViewportPoint(transform.position);
+        /*var viewportPosition = Camera.main.WorldToViewportPoint(transform.position);
         if ((viewportPosition.x < screenEdgeThreshold && movement.x < 0) ||
             (viewportPosition.x > 1 - screenEdgeThreshold && movement.x > 0) ||
             (viewportPosition.y < screenEdgeThreshold && movement.y < 0) ||
             (viewportPosition.y > 1 - screenEdgeThreshold && movement.y > 0))
             return;
+            */
 
         // Moves the cursor
         transform.Translate(new Vector3(movement.x, movement.y, 0f) * cursorSpeed/1000);
@@ -32,7 +36,7 @@ public class CursorBehavior : MonoBehaviour
 
     public void OnCursorMove(InputAction.CallbackContext context)
     {
-        if (context.phase != InputActionPhase.Canceled && !objectSelected)
+        if (context.phase != InputActionPhase.Canceled)
             movement = context.ReadValue<Vector2>();
         else  // Released button!
             movement = Vector2.zero;
@@ -41,36 +45,45 @@ public class CursorBehavior : MonoBehaviour
 
     public void OnSelectButton (InputAction.CallbackContext context)
     {
-        print("sent selection");
-        if (context.phase == InputActionPhase.Started)
-        {
+            print("sent ray");
+            Vector2 cursorPosition = this.transform.position;
+            PointerEventData pointerData = new PointerEventData(EventSystem.current){ position = cursorPosition };
+            List<RaycastResult> results = new();
+            EventSystem.current.RaycastAll(pointerData, results);
+
             
 
-            RaycastHit target;
-            
-            if(Physics.Raycast(transform.position, Vector3.back, out target, 1000f, LayerMask.GetMask("SelectableUI")))
+            foreach (RaycastResult target in results)
             {
-                if (!objectSelected)
+                CharButton pressed = target.gameObject.GetComponent<CharButton>();
+                if (pressed != null)
                 {
                     objectSelected = true;
-                    playerSelection = target.transform.gameObject;
-                    Character selectedCharacter = playerSelection.GetComponent<CharButton>().targetCharacter;  
-                    // only one device is ever paired to a cursor, so this is probably fine
-                    InputDevice cursorDevice = gameObject.GetComponent<PlayerInput>().user.pairedDevices[0];
-                    
-                    RacerSelection choice = new RacerSelection();
-                    choice.character = selectedCharacter;
-                    choice.kart = selectedCharacter.getDefaultKart();
-                    
-                    GameManager.Instance.LocalRacerSelections.Add(cursorDevice, choice);
-                    return;
+                    playerSelection = target.gameObject;
+                    Character selectedCharacter = playerSelection.GetComponent<CharButton>().targetCharacter;
+                    if (selectedCharacter != null)
+                    {
+                        // only one device is ever paired to a cursor, so this is probably fine
+                        InputDevice cursorDevice = this.GetComponent<PlayerInput>().user.pairedDevices[0];
+
+                        RacerSelection choice = new RacerSelection();
+                        choice.character = selectedCharacter;
+                        choice.kart = selectedCharacter.getDefaultKart();
+
+                        GameManager.Instance.LocalRacerSelections[cursorDevice] = choice;
+                        break;
+                    }
+                   
+                }
+
+                Button uiButton = target.gameObject.GetComponent<Button>();
+                if (uiButton != null)
+                {
+                    uiButton.onClick.Invoke();
+                    print("used ui");
+                    break;
                 }
             }
-
-            print(target.transform.gameObject);
-
-            //what?
-        }
     }
 
 
