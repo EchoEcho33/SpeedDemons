@@ -3,6 +3,7 @@ using UnityEngine.SceneManagement;
 
 public class StartGameStart : MonoBehaviour
 {
+
     private void StartGame()
     {
         SceneManager.sceneLoaded += LoadTestTrack;
@@ -15,10 +16,9 @@ public class StartGameStart : MonoBehaviour
         GameManager.Instance.LoadScene("Scenes/MAIN/InputSelect");
     }
 
-    public void StartSinglePlayer()
+    public void Credits()
     {
-        GameManager.Instance.numPlayers = 1;
-        StartGame();
+        GameManager.Instance.LoadScene("Scenes/MAIN/Credits");
     }
 
     public void StartLocalMultiplayer()

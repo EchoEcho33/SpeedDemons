@@ -34,7 +34,8 @@ public class RacerState : MonoBehaviour
     {
         SPINOUT,
         SPEEDREDUCTION,
-        MIRRORED
+        MIRRORED,
+        ABILITYPOINTDRAIN
     }
 
     public enum Buff
@@ -312,6 +313,8 @@ public class RacerState : MonoBehaviour
                 break;
             case Debuff.MIRRORED:
                 DebuffMirrored(10f);
+            case Debuff.ABILITYPOINTDRAIN:
+                AbilityPointDrain(3);
                 break;
         }
     }
@@ -336,8 +339,39 @@ public class RacerState : MonoBehaviour
                 break;
             case Debuff.MIRRORED:
                 DebuffMirrored(timer);
+            case Debuff.ABILITYPOINTDRAIN:
+                AbilityPointDrain(3);
                 break;
         }
+    }
+
+    public void ApplyDebuff(Debuff debuff, int pointDrain)
+    {
+        if (activatedRF)
+        {
+            activatedRF = false;
+            Destroy(currVFX);
+            return;
+        }
+
+        switch (debuff)
+        {
+            case Debuff.SPINOUT:
+                DebuffSpinout();
+                Debug.LogError("Timer and Multiplier not necessary for Spinout.");
+                break;
+            case Debuff.SPEEDREDUCTION:
+                DebuffSpeedReduction(2f, 0.8f);
+                break;
+            case Debuff.ABILITYPOINTDRAIN:
+                AbilityPointDrain(pointDrain);
+                break;
+        }
+    }
+
+    private void AbilityPointDrain(int drainAmount)
+    {
+        UpdateBar(-drainAmount);
     }
 
     public void GrassSlowdown(float multiplier)

@@ -19,6 +19,7 @@ MonoBehaviour:
   PolaroidBG: {fileID: 21300000, guid: 39840a8f283a6b048b5b3c420ddd78d4, type: 3}
   CharacterPortrait: {fileID: 21300000, guid: 7e55a269386c846b2991041d4901fc88, type: 3}
   characterObject: {fileID: 0}
+  abilityCharge: 15
   VoiceLines:
     passing:
       text: 
