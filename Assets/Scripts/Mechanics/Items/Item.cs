@@ -4,7 +4,7 @@ using Debug = UnityEngine.Debug;
 
 public abstract class Item : MonoBehaviour
 {
-    private enum Rarity
+    public enum Rarity
     {
         COMMON,
         UNCOMMON,
@@ -32,6 +32,12 @@ public abstract class Item : MonoBehaviour
     {
         return _icon;
     }
+
+    public Rarity getRarity()
+    {
+        return _rarity;
+    }
+
 
     public void spawnItem()
     {

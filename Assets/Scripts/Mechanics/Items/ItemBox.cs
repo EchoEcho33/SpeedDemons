@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 [RequireComponent(typeof(Collider))]
@@ -10,8 +11,13 @@ public class ItemBox : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Player") || other.gameObject.CompareTag("AI"))
         {
-            Item randomItem = GameManager.Instance.GetRandomItem();
-            
+            Drive controller = other.gameObject.GetComponent<Drive>();
+
+            Debug.Log(controller.Racer.RacerState.ranking);
+            Item randomItem = GameManager.Instance.GetRandomItem(controller.Racer.RacerState.ranking);
+
+            controller.Racer.RacerState.PickUpItem(randomItem);
+
             if (other.gameObject.CompareTag("Player"))
             {
                 AudioManager.instance.PlayOneShot(AudioEvents.instance.hitItemBoxPlayer, this.transform.position);
@@ -20,9 +26,6 @@ public class ItemBox : MonoBehaviour
                 AudioManager.instance.PlayOneShot(AudioEvents.instance.hitItemBoxAI, this.transform.position);
             }
 
-            Drive controller = other.gameObject.GetComponent<Drive>();
-            controller.Racer.RacerState.PickUpItem(randomItem);
-            
             RaceManager.Instance.RespawnSelf(gameObject);
             gameObject.SetActive(false);
         } 
