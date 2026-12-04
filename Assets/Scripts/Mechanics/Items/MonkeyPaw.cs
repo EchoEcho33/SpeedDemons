@@ -1,6 +1,4 @@
 using System.Collections;
-using System.Data;
-using Unity.Burst.Intrinsics;
 using UnityEngine;
 
 public class MonkeyPaw : Item

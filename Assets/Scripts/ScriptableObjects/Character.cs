@@ -37,7 +37,8 @@ public class Character : ScriptableObject
     
     public readonly int _spawnVerticalDisplacement = 2;
 
-    public readonly int abilityCharge = 10;
+    [SerializeField]
+    public int abilityCharge = 20;
 
 
     [Serializable]
