@@ -44,8 +44,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb6447bb98f250845b962c071aafe84b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThunderbirdFeather
-  _itemId: 
+  _itemId: Thunderbird Feather
   _rarity: 2
-  _icon: {fileID: 0}
+  _icon: {fileID: 21300000, guid: 13d42270cb0aad54eb9c75a0de77c890, type: 3}
   boltDelay: 5
-  thundercloudPrefab: {fileID: 0}
+  thundercloudPrefab: {fileID: 1841359436212059564, guid: 72321f63b20b87d40bf11e579a9643ab, type: 3}

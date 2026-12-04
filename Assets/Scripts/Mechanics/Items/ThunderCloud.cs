@@ -21,15 +21,15 @@ public class ThunderCloud : MonoBehaviour
     {
         // Set Cloud Above Track
         transform.position = new Vector3(transform.position.x, transform.position.y + heightAboveTrack, transform.position.z);
-        transform.Find("Model").TryGetComponent<Animator>(out animator);
+        //transform.Find("Model").TryGetComponent<Animator>(out animator);
         StartCoroutine(lightningBolt(boltDelay));
     }
 
     IEnumerator lightningBolt(float delay)
     {
-        animator.SetBool("CloudCharge", true);
+        //animator.SetBool("CloudCharge", true);
         yield return new WaitForSeconds(delay);
-        animator.SetBool("Bolt", true);
+        //animator.SetBool("Bolt", true);
         targetRacerState.ApplyDebuff(RacerState.Debuff.SPINOUT);
         yield return new WaitForSeconds(2);
         Destroy(this.gameObject);

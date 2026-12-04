@@ -29,18 +29,19 @@ public override void Use(RacerState racer)
                     continue;
                 }
 
+                // Do Not Apply Cloud to Users Not in First Place
                 if (targetRacerState.ranking != 1) { continue; }
 
-                // Do Not Apply Lamp to User 
+                // Do Not Apply Cloud to User 
                 if (targetRacerState.Equals(racer)) { continue; }
 
                 // Creates Lamp Object Slightly in front of Player
                 GameObject cloud = Instantiate(thundercloudPrefab, player.transform.position, player.transform.rotation);
 
-                // Get LampObject Script from Created Instance
+                // Get ThunderCloud Script from Created Instance
                 ThunderCloud thundercloud = cloud.GetComponent<ThunderCloud>();
 
-                // Set Lamp Attributes
+                // Set ThunderCloud Attributes
                 thundercloud.SetBoltDelay(boltDelay);
                 thundercloud.SetTargetRacerState(targetRacerState);
 
