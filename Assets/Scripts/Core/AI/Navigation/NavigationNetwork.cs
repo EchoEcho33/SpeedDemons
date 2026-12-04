@@ -30,7 +30,6 @@ public class NavigationNetwork : MonoBehaviour
     [SerializeField] 
     private TextAsset raceTelemetryJSON;
 
-
     [SerializeField] 
     private TextAsset navNetworkJSON;
     
@@ -137,6 +136,7 @@ public class NavigationNetwork : MonoBehaviour
     private NavigationWaypoint CreateCheckpointWaypoint(int checkpointID, NavigationWaypoint[] nextWaypoints)
     {
         if (nextWaypoints == null) return null;
+        if (RaceManager.Instance == null) return null;
         
         NavigationWaypoint waypoint = ScriptableObject.CreateInstance<NavigationWaypoint>();
         TrackCheckpoint checkpoint = RaceManager.Instance.GetCheckpoint(checkpointID);
