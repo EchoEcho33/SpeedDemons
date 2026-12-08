@@ -19,7 +19,7 @@ public class StartGameStart : MonoBehaviour
     public void ReturnToMenu()
     {
         GameManager.Instance.SetGameState(GameState.MainMenu);
-        GameManager.Instance.LoadScene("Scenes/MAIN/MainMenu");
+        GameManager.Instance.LoadScene("Scenes/MAIN/StartMenu");
     }
 
     public void Credits()
@@ -35,6 +35,15 @@ public class StartGameStart : MonoBehaviour
         
         // TODO: need to test, but this is what should handle # of local players
         GameManager.Instance.numPlayers = GameManager.Instance.JoinedInputDevices.Count;
+        if (GameManager.Instance.numPlayers == 1)
+        {
+            GameManager.Instance.aiRacers = 4;
+        }
+        else
+        {
+            GameManager.Instance.aiRacers = 1;
+        }
+        
         print("opened charselect");
     }
     

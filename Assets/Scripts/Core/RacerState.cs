@@ -31,6 +31,10 @@ public class RacerState : MonoBehaviour
     private bool _onItemCooldown = false;
 
     private Coroutine _vfxTimer;
+    
+    // TODO: THIS IS BAD
+    public Character selectedCharacter;
+    public Kart selectedKart;
 
     public enum Debuff
     {
@@ -81,6 +85,8 @@ public class RacerState : MonoBehaviour
 
     public bool CompareRacerProgress(RacerState racerState)
     {
+        if (racerState == null) return false;
+        
         if (racerState.hasFinishedRace != hasFinishedRace)
         {
             return racerState.hasFinishedRace;
